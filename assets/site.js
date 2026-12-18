@@ -7,10 +7,10 @@ const SITE = {
   padlet: 'https://padlet.com/momoppu/2026-s023wafrajvmlw3zymw7',
   survey: '#',                       // アンケートのURL
   rooms: {                           // Zoom会議室（url の '#' を実際のURLに）
-    1: { name:'会議室１', id:'946 8891 1766', pass:'745037',   url:'#' },
-    2: { name:'会議室２', id:'927 5857 0368', pass:'603909',   url:'#' },
-    3: { name:'会議室３', id:'984 6161 8199', pass:'CnNa3r',   url:'#' },
-    4: { name:'会議室４', id:'999 387 0291',  pass:'zoomnomi', url:'#' }
+    1: { name:'会議室１', id:'872 8801 0900', pass:'355337',   url:'#' },
+    2: { name:'会議室２', id:'XXX XXXX XXXX', pass:'XXXXXX',   url:'#' },
+    3: { name:'会議室３', id:'XXX XXXX XXXX', pass:'XXXXXX',   url:'#' },
+    4: { name:'会議室４', id:'XXX XXXX XXXX',  pass:'XXXXXX', url:'#' }
   }
 };
 
