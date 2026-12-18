@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ポスター発表｜情報科実践事例報告会2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="poster" data-root="../">
+
+<header class="topbar" id="topbar"></header>
+
+<div class="band">
+  <h1>ポスター発表</h1>
+  <p>2026年12月25日（金）13:00～15:20　ZOOM</p>
+</div>
+
+<div class="layout">
+  <aside class="side">
+    <div class="side-in">
+      <input class="search" type="search" aria-label="ポスターを検索" placeholder="キーワードで検索">
+      <nav class="sidenav" id="sidenav" aria-label="グループ"></nav>
+      <p class="side-note">各グループの時間に、聞きたいポスターの会議室へお入りください。</p>
+    </div>
+  </aside>
+  <main class="content" id="content"></main>
+</div>
+
+<footer>
+  <p><b>神奈川県高等学校教科研究会情報部会</b></p>
+  <p>情報科実践事例 報告会2026（2026年12月25日）</p>
+</footer>
+
+<script src="../assets/site.js"></script>
+<script>
+/* ===================== 編集欄 ===================== */
+const themes = {
+  A:'情報科全般・授業作り・教育のICT化',
+  B:'問題解決・情報デザイン・コンテンツ',
+  C:'コンピュータの仕組み・プログラム',
+  D:'ネットワーク・データの活用'
+};
+const marks = { A:'●', B:'▲', C:'■', D:'★' };
+const groups = [
+  { id:'g1', name:'1st Group', time:'13:00〜13:40' },
+  { id:'g2', name:'2nd Group', time:'13:50〜14:30' },
+  { id:'g3', name:'3rd Group', time:'14:40〜15:20' }
+];
+/* ポスター一覧
+   group：g1〜g3　room：会議室の番号（Zoom情報は assets/site.js）　cat：テーマ（A〜D）
+   poster：ポスター（PDFやPadletの投稿など）のURL。入れると「ポスターを見る」ボタンが出ます */
+const posters = [
+  {no:'P-11', group:'g1', room:1, cat:'A', title:'「情報Ⅰ」カリキュラムの見直し ～本校生成AI利用開始を受けて～', school:'法政大学第二中・高等学校', name:'佐々木　健太', poster:''},
+  {no:'P-12', group:'g1', room:2, cat:'A', title:'事例「生成AIさん、発表スライドを評価してください！」', school:'三重県立津東高等学校', name:'池畑　陽介', poster:''},
+  {no:'P-13', group:'g1', room:3, cat:'A', title:'AIエージェントを用いた体験型Web教材開発', school:'横浜市立横浜サイエンスフロンティア高等学校', name:'呉　桂一', poster:''},
+  {no:'P-21', group:'g2', room:1, cat:'B', title:'micro:bitでつなぐ情報Ⅰの学び ～ 単元横断的な教材活用による授業実践 ～', school:'私立樟蔭中学校・高等学校', name:'川浪　隆之', poster:''},
+  {no:'P-22', group:'g2', room:2, cat:'B', title:'AIが提案し、教師が選ぶ ～「仕組みの理解」と「学ぶ意欲」を軸にした情報Ⅰの振り返りと授業デザイン～', school:'富山県立桜井高等学校', name:'福田　匡孝', poster:''},
+  {no:'P-23', group:'g2', room:3, cat:'C', title:'高校「情報Ⅰ」における学習者の理解に応じた段階的プログラミング学習の実践 ―次期学習指導要領を見据えたPython演習システムの開発と活用―', school:'城西大学附属城西中学高等学校', name:'小川　博之', poster:''},
+  {no:'P-31', group:'g3', room:1, cat:'B', title:'生成AIとの対話の過程を評価する情報科の授業実践 ― 将来の自分を描くキャリア教育「30歳のわたし」を題材に ―', school:'関西創価高等学校', name:'辻　誠一', poster:''},
+  {no:'P-32', group:'g3', room:2, cat:'D', title:'文献調査の結果を踏まえて仮説を立てるアンケート実習の実践', school:'関西創価高等学校', name:'北村　祐稀', poster:''},
+  {no:'P-33', group:'g3', room:3, cat:'B', title:'最新AIの「驚異の性能」を、情報Ⅰの学びにどう生かすか ～AIがつくれる時代に、生徒は何を学ぶのか～', school:'青山学院中等部・青山学院大学', name:'安藤　昇', poster:''}
+];
+/* ================== 編集欄ここまで ================== */
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mk = k => `<span class="m-${k}">${marks[k]}</span>`;
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
+
+function card(p){
+  const r = SITE.rooms[p.room] || {name:'会議室'+p.room, id:'', pass:'', url:'#'};
+  const pu = safeUrl(p.poster);
+  return `<article class="poster" id="${esc(p.no)}" data-q="${esc([p.no,p.title,p.school,p.name].join(' ').toLowerCase())}">
+    <div class="room"><span>${esc(r.name)}</span></div>
+    <div class="theme">${mk(p.cat)} ${esc(themes[p.cat])}</div>
+    <div class="pbody">
+      <div class="pno">［${esc(p.no)}］</div>
+      <h3>${esc(p.title)}</h3>
+      <p class="who">${esc(p.school)}<br>${esc(p.name)}</p>
+    </div>
+    <div class="pfoot">
+      ミーティングID：<code>${esc(r.id)}</code><br>パスコード：<code>${esc(r.pass)}</code>
+      <div class="btns">
+        <a class="btn small" href="${esc(r.url)}"${r.url !== '#' ? ' target="_blank" rel="noopener"' : ''}>${esc(r.name)}に入る</a>
+        ${pu ? `<a class="btn small ghost" href="${esc(pu)}" target="_blank" rel="noopener">ポスターを見る ↗</a>` : ''}
+      </div>
+    </div>
+  </article>`;
+}
+
+document.getElementById('sidenav').innerHTML =
+  `<a href="#guide"><b>ご案内</b><small>参加方法・閲覧方法</small></a>` +
+  groups.map(g => `<a href="#${g.id}"><b>${esc(g.name)}</b><small>${esc(g.time)}（${posters.filter(p => p.group === g.id).length}件）</small></a>`).join('');
+
+document.getElementById('content').innerHTML = `
+  <section class="sec" id="guide">
+    <div class="sub"><h2>ご案内</h2></div>
+    <div class="inner">
+      <div class="cols">
+        <div>
+          <h4>ポスターセッションの参加方法</h4>
+          <p>ポスターセッションでは、zoomの会議室で、発表者の方の説明、質疑応答などインタラクティブな議論を行うことができます。プログラムをご覧になり、参加したいポスターセッションのzoom会議室にご参加ください。ぜひ、積極的な質問をお願いします。</p>
+        </div>
+        <div>
+          <h4>ポスターの閲覧方法</h4>
+          <p>ポスターの閲覧はいつでも可能です。ポスターをご覧になったら、ポスター横のコメントボードにフィードバックをぜひお願いいたします。コメントには、所属やお名前、必要に応じて連絡先などもご記入ください。</p>
+        </div>
+      </div>
+      <p style="margin-top:18px">テーマの分類：${Object.keys(themes).map(k => `${mk(k)}${esc(themes[k])}`).join('　')}</p>
+    </div>
+  </section>
+  ${groups.map(g => `
+  <section class="sec group" id="${g.id}">
+    <div class="sub"><h2>${esc(g.name)}　${esc(g.time)}</h2></div>
+    <div class="inner"><div class="posters">${posters.filter(p => p.group === g.id).sort((a,b) => a.room - b.room).map(card).join('')}</div><p class="empty" hidden>該当するポスターはありません。</p></div>
+  </section>`).join('')}`;
+
+document.querySelector('.search').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll('.group').forEach(sec => {
+    let n = 0;
+    sec.querySelectorAll('.poster').forEach(a => { const hit = !q || a.dataset.q.includes(q); a.hidden = !hit; if (hit) n++; });
+    sec.querySelector('.empty').hidden = n > 0;
+  });
+});
+
+if (location.hash){ const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) setTimeout(() => el.scrollIntoView({behavior:'instant'}), 0); }
+initScrollSpy();
+</script>
+</body>
+</html>
