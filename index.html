@@ -1,625 +1,373 @@
 <!DOCTYPE html>
-<html lang="ja" class="scroll-smooth">
+<html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>情報科実践事例 報告会2026 | 神奈川県高等学校教科研究会情報部会</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts (Noto Sans JP & Inter) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Noto Sans JP"', '"Inter"', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#f0f7ff',
-                            100: '#e0effe',
-                            200: '#bae0fd',
-                            500: '#0284c7',
-                            600: '#0369a1',
-                            800: '#0c4a6e',
-                            900: '#0f2942',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>情報科実践事例 報告会2026 | 神奈川県高等学校教科研究会情報部会</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#d2413e;        /* 章見出しの帯 */
+  --red-line:#f0504a;   /* タイトル下の線 */
+  --gray:#f4f4f4;       /* 小見出しの帯 */
+  --ink:#1f1f1f;
+  --text:#212121;
+  --muted:#5f6368;
+  --mint:#bfe9e1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;color:var(--text);font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;font-weight:500;line-height:1.8;background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+code{font-family:inherit;font-weight:700;letter-spacing:.04em}
+
+/* ---------- 上部バー ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.topbar-in{display:flex;align-items:center;gap:20px;height:56px;padding:0 16px;max-width:1280px;margin:0 auto}
+.topbar .site{font-weight:700;font-size:17px;color:#3c4043;text-decoration:none;white-space:nowrap}
+.topbar nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.topbar nav::-webkit-scrollbar{display:none}
+.topbar nav a{font-size:14px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:4px;white-space:nowrap}
+.topbar nav a:hover{background:#f1f3f4;color:var(--ink)}
+
+/* ---------- ヒーロー ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#d3f1eb 0%,var(--mint) 55%,#c7ece6 100%);text-align:center;padding:96px 20px 110px}
+.hero svg.balloons{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-in{position:relative}
+.hero .org{font-size:clamp(16px,2.6vw,26px);font-weight:900;color:var(--ink);margin:0 0 18px}
+.hero h1{font-size:clamp(44px,9vw,96px);font-weight:900;line-height:1.18;color:var(--ink);margin:0;letter-spacing:.02em}
+.hero .rule{width:min(560px,80%);height:9px;background:var(--red-line);margin:22px auto 26px}
+.hero .date{font-size:clamp(24px,4vw,38px);font-weight:900;color:var(--ink);margin:0}
+
+/* ---------- キャッチコピー ---------- */
+.catch{text-align:center;padding:64px 20px 56px}
+.catch h2{font-size:clamp(22px,3.6vw,38px);font-weight:900;color:var(--ink);line-height:1.7;margin:0 0 14px}
+.catch p{margin:0;font-weight:700}
+/* 【編集箇所】キャッチコピーが決まったら、class="placeholder" を外してください */
+.placeholder{display:inline-block;border:2px dashed #e0a5a3;border-radius:8px;padding:6px 18px;color:#a33}
+
+/* ---------- 章見出し（赤い帯） ---------- */
+.band{background:var(--red);color:#fff;text-align:center;padding:30px 20px;margin:0}
+.band h2{margin:0;font-size:clamp(22px,3.4vw,32px);font-weight:900;letter-spacing:.04em}
+.band .time{font-size:.85em;margin-left:.8em;white-space:nowrap}
+
+/* ---------- 小見出し（グレーの帯） ---------- */
+.sub{background:var(--gray);text-align:center;padding:26px 20px;margin:0}
+.sub h3{margin:0;font-size:17px;font-weight:700;color:var(--text)}
+
+/* ---------- 本文 ---------- */
+.body{max-width:900px;margin:0 auto;padding:36px 24px 44px}
+.body p{margin:0 0 .6em}
+.body ul,.body ol{margin:0;padding-left:1.4em}
+.body li{margin:.3em 0}
+
+/* タイムテーブル */
+.tt{border-collapse:collapse;margin:0 auto;font-size:17px}
+.tt td{padding:6px 18px;vertical-align:top}
+.tt td:first-child{font-weight:700;letter-spacing:.12em;text-align:right;white-space:nowrap}
+
+/* リンクの並び（昨年サイトの下線リンク） */
+.linkrow{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 56px;padding:30px 24px;text-align:center}
+.linkrow a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.linkrow a:hover{color:var(--red)}
+
+/* Zoom情報 */
+.zoom{margin:0 0 1.2em}
+.zoom .lead a{text-decoration:underline;text-underline-offset:3px}
+.copy{font:inherit;font-size:12px;font-weight:700;margin-left:8px;padding:1px 8px;border:1px solid #bbb;border-radius:4px;background:#fff;color:var(--muted);cursor:pointer;vertical-align:1px}
+.copy:hover{border-color:var(--red);color:var(--red)}
+.rooms{list-style:square}
+.rooms li{display:flex;flex-wrap:wrap;gap:4px 28px}
+.rooms a{text-decoration:underline;text-underline-offset:3px}
+
+/* 説明文の2列 */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cols h4{margin:0 0 6px;font-size:17px;font-weight:900}
+
+/* 未作成の差し込み枠 */
+.slot{border:2px dashed #e7c27a;background:#fffaf0;border-radius:8px;padding:28px;text-align:center;color:#8a6116}
+.slot small{display:block;font-weight:500}
+
+/* ボタン（ポスター・アンケート） */
+.btn{display:inline-block;background:var(--red);color:#fff;font-weight:900;text-decoration:none;padding:14px 36px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.15);transition:transform .15s,background .15s}
+.btn:hover{background:#b8322f;transform:translateY(-1px)}
+.center{text-align:center}
+
+footer{background:var(--gray);text-align:center;padding:30px 20px;font-size:14px;color:var(--muted)}
+footer p{margin:0}
+
+/* コピー完了トースト */
+#toast{position:fixed;right:20px;bottom:20px;z-index:50;background:#323232;color:#fff;padding:10px 18px;border-radius:6px;font-size:14px;opacity:0;transform:translateY(16px);transition:.25s;pointer-events:none}
+#toast.show{opacity:1;transform:none}
+
+@media(max-width:700px){
+  .topbar nav{display:none}
+  .hero{padding:72px 16px 84px}
+  .hero svg.balloons{display:none}
+  .hero{background:
+    radial-gradient(14px 16px at 6% 18%, rgba(255,255,255,.85) 90%, transparent 100%),
+    radial-gradient(40px 48px at 9% 22%, #f7b6c0 96%, transparent 100%),
+    radial-gradient(10px 12px at 89% 10%, rgba(255,255,255,.85) 90%, transparent 100%),
+    radial-gradient(32px 38px at 92% 13%, #c9b8f3 96%, transparent 100%),
+    radial-gradient(12px 14px at 91% 76%, rgba(255,255,255,.85) 90%, transparent 100%),
+    radial-gradient(36px 43px at 94% 80%, #f6d98a 96%, transparent 100%),
+    radial-gradient(28px 34px at 6% 88%, #9fdfd3 96%, transparent 100%),
+    linear-gradient(160deg,#d3f1eb 0%,var(--mint) 55%,#c7ece6 100%)}
+  .cols{grid-template-columns:1fr}
+  .tt{font-size:15px}.tt td{padding:5px 8px}
+  .linkrow{gap:14px 28px}
+}
+</style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-200 selection:text-brand-900">
+<body>
 
-    <!-- コピー完了通知用トースト（alertの代替） -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-brand-900 text-white px-5 py-3 rounded-xl shadow-lg flex items-center gap-2 text-sm font-medium">
-            <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-            </svg>
-            <span id="toast-message">コピーしました</span>
-        </div>
-    </div>
+<div id="toast" role="status"></div>
 
-    <!-- ナビゲーションバー -->
-    <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-14 overflow-x-auto no-scrollbar gap-4">
-                <a href="#top" class="font-bold text-brand-900 text-sm sm:text-base whitespace-nowrap shrink-0 flex items-center gap-2">
-                    <span class="w-2 h-6 bg-brand-600 rounded-full inline-block"></span>
-                    情報科実践事例報告会2026
-                </a>
-                <div class="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-medium text-slate-600 whitespace-nowrap">
-                    <a href="#overview" class="px-2.5 py-1.5 rounded-lg hover:bg-brand-50 hover:text-brand-700 transition">全体案内</a>
-                    <a href="#opening" class="px-2.5 py-1.5 rounded-lg hover:bg-brand-50 hover:text-brand-700 transition">オープニング</a>
-                    <a href="#ondemand" class="px-2.5 py-1.5 rounded-lg hover:bg-brand-50 hover:text-brand-700 transition">オンデマンド</a>
-                    <a href="#roundtable" class="px-2.5 py-1.5 rounded-lg hover:bg-brand-50 hover:text-brand-700 transition">座談会</a>
-                    <a href="#poster" class="px-2.5 py-1.5 rounded-lg hover:bg-brand-50 hover:text-brand-700 transition">ポスター</a>
-                    <a href="#lecture" class="px-2.5 py-1.5 rounded-lg hover:bg-brand-50 hover:text-brand-700 transition">指導・講評</a>
-                    <a href="#survey" class="px-2.5 py-1.5 rounded-lg bg-brand-600 text-white hover:bg-brand-700 transition ml-1">アンケート</a>
-                </div>
-            </div>
-        </div>
+<!-- 上部バー -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="site" href="#top">情報科実践事例報告会2026</a>
+    <nav>
+      <a href="#overview">全体案内</a>
+      <a href="#opening">オープニング</a>
+      <a href="#ondemand">オンデマンド</a>
+      <a href="#roundtable">座談会</a>
+      <a href="#poster">ポスター</a>
+      <a href="#lecture">指導・講評</a>
+      <a href="#survey">アンケート</a>
     </nav>
+  </div>
+</header>
 
-    <!-- ヒーローヘッダー -->
-    <header id="top" class="relative bg-gradient-to-br from-brand-900 via-brand-800 to-sky-700 text-white overflow-hidden">
-        <!-- 背景の装飾パターン -->
-        <div class="absolute inset-0 opacity-10">
-            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
-                    </pattern>
-                </defs>
-                <rect width="100%" height="100%" fill="url(#grid)" />
-            </svg>
-        </div>
+<!-- ヒーロー -->
+<section id="top" class="hero">
+  <svg class="balloons" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="g1" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="#ffc9cf"/><stop offset="1" stop-color="#f3a3ae"/></radialGradient>
+      <radialGradient id="g2" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="#fdeaa4"/><stop offset="1" stop-color="#f3cf6b"/></radialGradient>
+      <radialGradient id="g3" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="#bfeee6"/><stop offset="1" stop-color="#86d6c9"/></radialGradient>
+      <radialGradient id="g4" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="#e3d6fb"/><stop offset="1" stop-color="#c2aef0"/></radialGradient>
+      <g id="b"><ellipse cx="0" cy="0" rx="60" ry="72"/><path d="M-7 70 L7 70 L0 82 Z"/></g>
+    </defs>
+    <g stroke="#ffffff" stroke-opacity=".7" stroke-width="1.5" fill="none">
+      <path d="M90 230 q-14 60 6 120 t-4 130"/><path d="M215 112 q16 70 -6 140"/><path d="M1060 210 q-18 70 6 140 t-6 120"/><path d="M965 92 q12 60 -8 120"/><path d="M1150 470 q-10 50 6 100"/><path d="M40 520 q12 40 -4 80"/>
+    </g>
+    <use href="#b" fill="url(#g1)" transform="translate(90 150) scale(1.15)"/>
+    <use href="#b" fill="url(#g2)" transform="translate(215 40) scale(.8) rotate(-8)"/>
+    <use href="#b" fill="url(#g3)" transform="translate(965 20) scale(.75) rotate(6)"/>
+    <use href="#b" fill="url(#g4)" transform="translate(1060 130) scale(1.1) rotate(4)"/>
+    <use href="#b" fill="url(#g2)" transform="translate(1150 400) scale(.9) rotate(-6)"/>
+    <use href="#b" fill="url(#g1)" transform="translate(40 470) scale(.7) rotate(5)"/>
+    <use href="#b" fill="url(#g3)" transform="translate(1180 -20) scale(.6)"/>
+    <g fill="#ffffff" fill-opacity=".85">
+      <circle cx="320" cy="90" r="7"/><circle cx="880" cy="60" r="5"/><circle cx="300" cy="500" r="9"/><circle cx="900" cy="520" r="6"/><circle cx="160" cy="360" r="4"/><circle cx="1010" cy="400" r="5"/>
+    </g>
+    <g fill-opacity=".8">
+      <circle cx="380" cy="150" r="6" fill="#f3a3ae"/><circle cx="820" cy="130" r="8" fill="#86d6c9"/><circle cx="260" cy="420" r="6" fill="#f3cf6b"/><circle cx="950" cy="470" r="9" fill="#f3a3ae"/><circle cx="130" cy="560" r="5" fill="#c2aef0"/><circle cx="1110" cy="300" r="5" fill="#f3cf6b"/><circle cx="740" cy="560" r="6" fill="#c2aef0"/><circle cx="460" cy="560" r="5" fill="#86d6c9"/>
+    </g>
+  </svg>
+  <div class="hero-in">
+    <p class="org">神奈川県高等学校教科研究会情報部会主催</p>
+    <h1>情報科実践事例<br>報告会2026</h1>
+    <div class="rule"></div>
+    <p class="date">2026年12月25日</p>
+  </div>
+</section>
 
-        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 text-center">
-            <p class="inline-block bg-white/15 backdrop-blur-sm border border-white/25 rounded-full px-4 py-1.5 text-xs sm:text-sm font-medium tracking-wide mb-6">
-                神奈川県高等学校教科研究会情報部会主催
-            </p>
-            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight mb-5">
-                情報科実践事例<br class="sm:hidden"> 報告会2026
-            </h1>
-            <div class="inline-flex items-center gap-2 bg-sky-500/30 border border-sky-300/40 rounded-xl px-5 py-2.5 text-lg sm:text-xl font-bold mb-8">
-                <svg class="w-6 h-6 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                </svg>
-                2026年12月25日
-            </div>
+<!-- キャッチコピー -->
+<section class="catch">
+  <!-- 【編集箇所】キャッチコピー -->
+  <h2><span class="placeholder">今年のキャッチコピー入れる（柴田先生？）</span></h2>
+</section>
 
-            <!-- 【編集箇所】キャッチコピー プレースホルダー -->
-            <div class="max-w-2xl mx-auto bg-white/10 border-2 border-dashed border-sky-200/70 rounded-xl p-4 sm:p-5 text-sky-100">
-                <span class="block text-xs uppercase tracking-wider text-sky-200 font-semibold mb-1">Catch Copy（編集用枠）</span>
-                <p class="text-base sm:text-lg font-medium">
-                    今年のキャッチコピー入れる（柴田先生？）
-                </p>
-            </div>
-        </div>
-    </header>
+<!-- ===== 全体のご案内 ===== -->
+<section id="overview">
+  <div class="band"><h2>全体のご案内</h2></div>
+  <div class="sub"><h3>タイムテーブル</h3></div>
+  <div class="body">
+    <table class="tt">
+      <tr><td>9:00</td><td>オープニング</td></tr>
+      <tr><td>9:15～10:15</td><td>オンデマンド視聴</td></tr>
+      <tr><td>10:15～11:30</td><td>座談会</td></tr>
+      <tr><td>11:30～12:50</td><td>ランチタイム（会議室解放）</td></tr>
+      <tr><td>13:00</td><td>午後の部挨拶</td></tr>
+      <tr><td>13:10～15:30</td><td>ポスターセッション</td></tr>
+      <tr><td>15:40</td><td>講演</td></tr>
+      <tr><td>16:20</td><td>指導講評</td></tr>
+      <tr><td>16:40</td><td>諸連絡</td></tr>
+      <tr><td>16:50</td><td>終了予定</td></tr>
+    </table>
+  </div>
+  <div class="sub"><h3>各ページへのリンク</h3></div>
+  <div class="linkrow">
+    <a href="ondemand/#A">オンデマンドA</a>
+    <a href="ondemand/#B">オンデマンドB</a>
+    <a href="ondemand/#C">オンデマンドC</a>
+    <a href="poster/">ポスター</a>
+  </div>
+</section>
 
-    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+<!-- ===== オープニング ===== -->
+<section id="opening">
+  <div class="band"><h2>オープニング<span class="time">開場 8:50　開始 9:00</span></h2></div>
+  <div class="body">
+    <div class="zoom">
+      <!-- 【編集箇所】Zoom URLを href="#" に差し替えてください -->
+      <p class="lead"><a href="#">オープニングはこちらのZOOMのリンクよりお入りください</a></p>
+      <p>ミーティング ID：<code>946 8891 1766</code><button class="copy" onclick="copyText('94688911766','ミーティングIDをコピーしました')">コピー</button></p>
+      <p>パスコード：<code>745037</code><button class="copy" onclick="copyText('745037','パスコードをコピーしました')">コピー</button></p>
+    </div>
+    <p><b>〇オープニングトーク</b></p>
+    <table class="tt" style="margin:0">
+      <tr><td>9:00</td><td>オープニング（神奈川県情報部会　柴田 功　部会長）</td></tr>
+      <tr><td>9:10</td><td>オンデマンド動画発表の説明（神奈川県立相模原城山高等学校　浅井雄大）</td></tr>
+    </table>
+  </div>
+</section>
 
-        <!-- セクション1: 全体のご案内 -->
-        <section id="overview" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 scroll-mt-20">
-            <div class="flex items-center gap-3 mb-6 pb-3 border-b-2 border-brand-100">
-                <div class="p-2 bg-brand-100 text-brand-700 rounded-lg">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
-                </div>
-                <h2 class="text-xl sm:text-2xl font-bold text-brand-900">全体のご案内</h2>
-            </div>
+<!-- ===== オンデマンド発表 ===== -->
+<section id="ondemand">
+  <div class="band"><h2>オンデマンド発表</h2></div>
+  <div class="sub"><h3>オンデマンド発表一覧</h3></div>
+  <div class="body">
+    <!-- 【編集箇所】オンデマンド発表一覧の画像や表をここに挿入してください -->
+    <div class="slot"><b>（オンデマンド発表一覧貼る）</b><small>※ここに発表一覧の画像や表を挿入してください。</small></div>
+  </div>
+  <div class="linkrow">
+    <a href="ondemand/#A">オンデマンドA</a>
+    <a href="ondemand/#B">オンデマンドB</a>
+    <a href="ondemand/#C">オンデマンドC</a>
+  </div>
+</section>
 
-            <h3 class="text-lg font-bold text-slate-800 mb-3">タイムテーブル</h3>
-            <div class="overflow-x-auto rounded-xl border border-slate-200 mb-8">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="bg-brand-900 text-white text-sm">
-                            <th class="py-3 px-4 sm:px-6 font-semibold w-2/5 sm:w-1/3">時間</th>
-                            <th class="py-3 px-4 sm:px-6 font-semibold">内容</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-200 text-sm sm:text-base">
-                        <tr class="hover:bg-brand-50/50 transition">
-                            <td class="py-3 px-4 sm:px-6 font-medium text-brand-800 whitespace-nowrap">9:00</td>
-                            <td class="py-3 px-4 sm:px-6">オープニング</td>
-                        </tr>
-                        <tr class="bg-slate-50/70 hover:bg-brand-50/50 transition">
-                            <td class="py-3 px-4 sm:px-6 font-medium text-brand-800 whitespace-nowrap">9:15～10:15</td>
-                            <td class="py-3 px-4 sm:px-6">オンデマンド視聴</td>
-                        </tr>
-                        <tr class="hover:bg-brand-50/50 transition">
-                            <td class="py-3 px-4 sm:px-6 font-medium text-brand-800 whitespace-nowrap">10:15～11:30</td>
-                            <td class="py-3 px-4 sm:px-6">座談会</td>
-                        </tr>
-                        <tr class="bg-slate-50/70 hover:bg-brand-50/50 transition">
-                            <td class="py-3 px-4 sm:px-6 font-medium text-brand-800 whitespace-nowrap">11:30～12:50</td>
-                            <td class="py-3 px-4 sm:px-6">ランチタイム（会議室解放）</td>
-                        </tr>
-                        <tr class="hover:bg-brand-50/50 transition">
-                            <td class="py-3 px-4 sm:px-6 font-medium text-brand-800 whitespace-nowrap">13:00</td>
-                            <td class="py-3 px-4 sm:px-6">午後の部挨拶</td>
-                        </tr>
-                        <tr class="bg-slate-50/70 hover:bg-brand-50/50 transition">
-                            <td class="py-3 px-4 sm:px-6 font-medium text-brand-800 whitespace-nowrap">13:10～15:30</td>
-                            <td class="py-3 px-4 sm:px-6">ポスターセッション</td>
-                        </tr>
-                        <tr class="hover:bg-brand-50/50 transition">
-                            <td class="py-3 px-4 sm:px-6 font-medium text-brand-800 whitespace-nowrap">15:40</td>
-                            <td class="py-3 px-4 sm:px-6">講演</td>
-                        </tr>
-                        <tr class="bg-slate-50/70 hover:bg-brand-50/50 transition">
-                            <td class="py-3 px-4 sm:px-6 font-medium text-brand-800 whitespace-nowrap">16:20</td>
-                            <td class="py-3 px-4 sm:px-6">指導講評</td>
-                        </tr>
-                        <tr class="hover:bg-brand-50/50 transition">
-                            <td class="py-3 px-4 sm:px-6 font-medium text-brand-800 whitespace-nowrap">16:40</td>
-                            <td class="py-3 px-4 sm:px-6">諸連絡</td>
-                        </tr>
-                        <tr class="bg-slate-50/70 hover:bg-brand-50/50 transition">
-                            <td class="py-3 px-4 sm:px-6 font-medium text-brand-800 whitespace-nowrap">16:50</td>
-                            <td class="py-3 px-4 sm:px-6">終了予定</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+<!-- ===== 座談会 ===== -->
+<section id="roundtable">
+  <div class="sub"><h3>座談会タイムテーブル</h3></div>
+  <div class="body">
+    <!-- 【編集箇所】座談会タイムテーブルをここに挿入してください -->
+    <div class="slot"><b>（タイムテーブル貼る）</b><small>※ここに座談会のタイムテーブルを挿入してください。</small></div>
+  </div>
+  <div class="body" style="padding-top:0">
+    <p><b>各会議室のリンク・ミーティングIDとパスコード</b></p>
+    <!-- 【編集箇所】各会議室のZoom URLを href="#" に差し替えてください -->
+    <ul class="rooms">
+      <li><span>会議室１：<a href="#">リンク</a></span><span>ミーティングID：<code>946 8891 1766</code></span><span>パスコード：<code>745037</code></span></li>
+      <li><span>会議室２：<a href="#">リンク</a></span><span>ミーティングID：<code>927 5857 0368</code></span><span>パスコード：<code>603909</code></span></li>
+      <li><span>会議室３：<a href="#">リンク</a></span><span>ミーティングID：<code>984 6161 8199</code></span><span>パスコード：<code>CnNa3r</code></span></li>
+    </ul>
+  </div>
+</section>
 
-            <h3 class="text-lg font-bold text-slate-800 mb-3">各ページへのリンク</h3>
-            <!-- 【編集箇所】各ページのURLを href="#" 部分に差し替えてください -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-                <a href="#" class="flex items-center justify-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 px-3 rounded-xl shadow-sm transition text-sm">
-                    オンデマンドA
-                </a>
-                <a href="#" class="flex items-center justify-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 px-3 rounded-xl shadow-sm transition text-sm">
-                    オンデマンドB
-                </a>
-                <a href="#" class="flex items-center justify-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 px-3 rounded-xl shadow-sm transition text-sm">
-                    オンデマンドC
-                </a>
-                <a href="#" class="flex items-center justify-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 px-3 rounded-xl shadow-sm transition text-sm">
-                    オンデマンドD
-                </a>
-                <a href="#" class="col-span-2 sm:col-span-1 flex items-center justify-center gap-1.5 bg-sky-600 hover:bg-sky-700 text-white font-semibold py-3 px-3 rounded-xl shadow-sm transition text-sm">
-                    ポスター
-                </a>
-            </div>
-        </section>
+<!-- ===== ランチミーティング ===== -->
+<section id="lunch">
+  <div class="band"><h2>ランチミーティング<span class="time">11:30-12:50</span></h2></div>
+  <div class="body">
+    <p>この時間は会議室１～４を開放します、ご自由に情報交換を行ってください。</p>
+    <p><b>会議室１のみ12:50には退出をお願いします。</b></p>
+  </div>
+</section>
 
-        <!-- セクション2: オープニング -->
-        <section id="opening" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 scroll-mt-20">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pb-3 border-b-2 border-brand-100">
-                <div class="flex items-center gap-3">
-                    <div class="p-2 bg-brand-100 text-brand-700 rounded-lg">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-                        </svg>
-                    </div>
-                    <h2 class="text-xl sm:text-2xl font-bold text-brand-900">オープニング</h2>
-                </div>
-                <span class="bg-brand-50 text-brand-800 border border-brand-200 px-3 py-1 rounded-full text-sm font-semibold">
-                    開場 8:50 / 開始 9:00
-                </span>
-            </div>
+<!-- ===== 午後オープニング ===== -->
+<section id="afternoon-opening">
+  <div class="band"><h2>午後オープニング<span class="time">開始 13:00</span></h2></div>
+  <div class="body">
+    <div class="zoom">
+      <p class="lead"><a href="#">オープニングは会議室１のリンクよりお入りください</a></p>
+      <p>ミーティング ID：<code>946 8891 1766</code></p>
+      <p>パスコード：<code>745037</code></p>
+    </div>
+    <p>ポスター発表の説明（フェリス女学院中学校・高等学校　堺 和貴子）</p>
+  </div>
+</section>
 
-            <p class="text-slate-700 mb-4">オープニングはこちらのZOOMのリンクよりお入りください</p>
+<!-- ===== ポスター発表 ===== -->
+<section id="poster">
+  <div class="band"><h2>ポスター発表</h2></div>
+  <div class="sub"><h3>参加方法の説明</h3></div>
+  <div class="body">
+    <div class="cols">
+      <div>
+        <h4>ポスターセッションの参加方法</h4>
+        <p>ポスターセッションでは、zoomの会議室で、発表者の方の説明、質疑応答などインタラクティブな議論を行うことができます。プログラムをご覧になり、参加したいポスターセッションのzoom会議室にご参加ください。ぜひ、積極的な質問をお願いします。</p>
+      </div>
+      <div>
+        <h4>ポスターの閲覧方法</h4>
+        <p>ポスターの閲覧はいつでも可能です。ポスターをご覧になったら、ポスター横のコメントボードにフィードバックをぜひお願いいたします。コメントには、所属やお名前、必要に応じて連絡先などもご記入ください。</p>
+      </div>
+    </div>
+  </div>
+  <div class="sub"><h3>タイムテーブル</h3></div>
+  <div class="body">
+    <!-- 【編集箇所】ポスター発表タイムテーブルをここに挿入してください -->
+    <div class="slot"><b>（タイムテーブル貼る）</b><small>※ここにポスターセッションのタイムテーブルを挿入してください。</small></div>
+  </div>
+  <div class="sub"><h3>ポスターページへのリンクと会議室の案内</h3></div>
+  <div class="body">
+    <p class="center" style="margin-bottom:28px"><a class="btn" href="poster/">ポスター発表紹介ページはこちらから →</a></p>
+    <!-- 【編集箇所】各会議室のZoom URLを href="#" に差し替えてください -->
+    <ul class="rooms">
+      <li><span>会議室１：<a href="#">リンク</a></span><span>ミーティングID：<code>946 8891 1766</code></span><span>パスコード：<code>745037</code></span></li>
+      <li><span>会議室２：<a href="#">リンク</a></span><span>ミーティングID：<code>927 5857 0368</code></span><span>パスコード：<code>603909</code></span></li>
+      <li><span>会議室３：<a href="#">リンク</a></span><span>ミーティングID：<code>984 6161 8199</code></span><span>パスコード：<code>CnNa3r</code></span></li>
+      <li><span>会議室４：<a href="#">リンク</a></span><span>ミーティングID：<code>999 387 0291</code></span><span>パスコード：<code>zoomnomi</code></span></li>
+    </ul>
+  </div>
+</section>
 
-            <!-- Zoom情報カード -->
-            <div class="bg-brand-50 border border-brand-200 rounded-xl p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="space-y-1.5">
-                    <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base">
-                        <span class="font-bold text-brand-900 w-32">ミーティング ID:</span>
-                        <code class="bg-white px-2.5 py-0.5 rounded border border-brand-200 font-mono text-brand-800">946 8891 1766</code>
-                        <button onclick="copyText('94688911766', 'ミーティングIDをコピーしました')" class="text-xs bg-white hover:bg-brand-100 text-brand-700 border border-brand-300 px-2 py-1 rounded transition">コピー</button>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base">
-                        <span class="font-bold text-brand-900 w-32">パスコード:</span>
-                        <code class="bg-white px-2.5 py-0.5 rounded border border-brand-200 font-mono text-brand-800">745037</code>
-                        <button onclick="copyText('745037', 'パスコードをコピーしました')" class="text-xs bg-white hover:bg-brand-100 text-brand-700 border border-brand-300 px-2 py-1 rounded transition">コピー</button>
-                    </div>
-                </div>
-                <!-- 【編集箇所】Zoom URLを href="#" に差し替えてください -->
-                <a href="#" class="shrink-0 inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 px-6 rounded-xl shadow-sm transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                    Zoomに参加する
-                </a>
-            </div>
+<!-- ===== 指導・講評 ===== -->
+<section id="lecture">
+  <div class="band"><h2>指導・講評</h2></div>
+  <div class="body">
+    <div class="zoom">
+      <p class="lead"><a href="#">指導講評の会議室の案内：会議室１で行います</a></p>
+      <p>ミーティング ID：<code>946 8891 1766</code></p>
+      <p>パスコード：<code>745037</code></p>
+    </div>
+    <ol>
+      <li><b>講演：</b>国立教育政策研究所教育課程研究センター　研究開発部教育課程調査官 須藤祥代氏 「情報科をめぐる状況」　<a href="#" style="font-weight:700">配布資料リンク</a></li>
+      <li><b>指導講評：</b>神奈川県教育委員会　教育局指導部高校教育課　指導主事</li>
+      <li><b>指導講評：</b>総合教育センター　指導担当主事</li>
+      <li><b>閉会の挨拶：</b>神奈川県情報部会　柴田 功　部会長</li>
+      <li><b>運営からのお知らせ</b><br>・アンケートについて　神奈川県立神奈川総合産業高等学校　大石智広</li>
+    </ol>
+  </div>
+</section>
 
-            <h3 class="text-lg font-bold text-slate-800 mb-3">〇オープニングトーク</h3>
-            <ul class="space-y-3 bg-slate-50 rounded-xl p-5 border border-slate-200">
-                <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
-                    <span class="font-bold text-brand-800 shrink-0 w-16">9:00</span>
-                    <span>オープニング（神奈川県情報部会　柴田 功　部会長）</span>
-                </li>
-                <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 pt-3 border-t border-slate-200">
-                    <span class="font-bold text-brand-800 shrink-0 w-16">9:10</span>
-                    <span>オンデマンド動画発表の説明（神奈川県立相模原城山高等学校　浅井雄大）</span>
-                </li>
-            </ul>
-        </section>
+<!-- ===== アンケート ===== -->
+<section id="survey">
+  <div class="band"><h2>アンケート</h2></div>
+  <div class="body center">
+    <p>以下のリンクからアンケートの回答をお願いいたします。<br>参加者の皆様からのフィードバックをもとに、今後の運営にいかしてまいりたいと考えております。</p>
+    <!-- 【編集箇所】アンケートURLを href="#" に差し替えてください -->
+    <p style="margin-top:24px"><a class="btn" href="#">アンケートに回答する</a></p>
+  </div>
+</section>
 
-        <!-- セクション3: オンデマンド発表 -->
-        <section id="ondemand" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 scroll-mt-20">
-            <div class="flex items-center gap-3 mb-6 pb-3 border-b-2 border-brand-100">
-                <div class="p-2 bg-brand-100 text-brand-700 rounded-lg">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
-                </div>
-                <h2 class="text-xl sm:text-2xl font-bold text-brand-900">オンデマンド発表</h2>
-            </div>
+<footer>
+  <p><b>神奈川県高等学校教科研究会情報部会</b></p>
+  <p>情報科実践事例 報告会2026（2026年12月25日）</p>
+</footer>
 
-            <h3 class="text-lg font-bold text-slate-800 mb-3">オンデマンド発表一覧</h3>
-            <!-- 【編集箇所】オンデマンド発表一覧の表やリンクをここに挿入してください -->
-            <div class="bg-amber-50/70 border-2 border-dashed border-amber-300 rounded-xl p-8 text-center text-amber-800 mb-6">
-                <p class="font-bold text-base mb-1">（オンデマンド発表一覧貼る）</p>
-                <p class="text-xs text-amber-700">※ここに発表一覧のテーブルや埋め込みコード等を挿入してください。</p>
-            </div>
-
-            <!-- 【編集箇所】各オンデマンドページのURLを href="#" に差し替えてください -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <a href="#" class="text-center bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 px-4 rounded-xl shadow-sm transition">オンデマンドA</a>
-                <a href="#" class="text-center bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 px-4 rounded-xl shadow-sm transition">オンデマンドB</a>
-                <a href="#" class="text-center bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 px-4 rounded-xl shadow-sm transition">オンデマンドC</a>
-                <a href="#" class="text-center bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 px-4 rounded-xl shadow-sm transition">オンデマンドD</a>
-            </div>
-        </section>
-
-        <!-- セクション4: 座談会タイムテーブル -->
-        <section id="roundtable" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 scroll-mt-20">
-            <div class="flex items-center gap-3 mb-6 pb-3 border-b-2 border-brand-100">
-                <div class="p-2 bg-brand-100 text-brand-700 rounded-lg">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                    </svg>
-                </div>
-                <h2 class="text-xl sm:text-2xl font-bold text-brand-900">座談会タイムテーブル</h2>
-            </div>
-
-            <!-- 【編集箇所】座談会タイムテーブルをここに挿入してください -->
-            <div class="bg-amber-50/70 border-2 border-dashed border-amber-300 rounded-xl p-8 text-center text-amber-800 mb-6">
-                <p class="font-bold text-base mb-1">（タイムテーブル貼る）</p>
-                <p class="text-xs text-amber-700">※ここに座談会のタイムテーブルを挿入してください。</p>
-            </div>
-
-            <h3 class="text-lg font-bold text-slate-800 mb-4">各会議室のリンク・ミーティングIDとパスコード</h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <!-- 会議室1 -->
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
-                    <div>
-                        <h4 class="font-bold text-brand-900 text-lg mb-3 flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 bg-brand-500 rounded-full"></span>会議室１
-                        </h4>
-                        <div class="text-sm space-y-2 mb-4">
-                            <p class="flex items-center justify-between gap-2">
-                                <span class="text-slate-500">ID:</span>
-                                <code class="font-mono font-medium text-slate-800">946 8891 1766</code>
-                            </p>
-                            <p class="flex items-center justify-between gap-2">
-                                <span class="text-slate-500">パスコード:</span>
-                                <code class="font-mono font-medium text-slate-800">745037</code>
-                            </p>
-                        </div>
-                    </div>
-                    <a href="#" class="block text-center bg-white hover:bg-brand-50 text-brand-700 border border-brand-300 font-semibold py-2 px-4 rounded-lg transition text-sm">リンクを開く</a>
-                </div>
-
-                <!-- 会議室2 -->
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
-                    <div>
-                        <h4 class="font-bold text-brand-900 text-lg mb-3 flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 bg-brand-500 rounded-full"></span>会議室２
-                        </h4>
-                        <div class="text-sm space-y-2 mb-4">
-                            <p class="flex items-center justify-between gap-2">
-                                <span class="text-slate-500">ID:</span>
-                                <code class="font-mono font-medium text-slate-800">927 5857 0368</code>
-                            </p>
-                            <p class="flex items-center justify-between gap-2">
-                                <span class="text-slate-500">パスコード:</span>
-                                <code class="font-mono font-medium text-slate-800">603909</code>
-                            </p>
-                        </div>
-                    </div>
-                    <a href="#" class="block text-center bg-white hover:bg-brand-50 text-brand-700 border border-brand-300 font-semibold py-2 px-4 rounded-lg transition text-sm">リンクを開く</a>
-                </div>
-
-                <!-- 会議室3 -->
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
-                    <div>
-                        <h4 class="font-bold text-brand-900 text-lg mb-3 flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 bg-brand-500 rounded-full"></span>会議室３
-                        </h4>
-                        <div class="text-sm space-y-2 mb-4">
-                            <p class="flex items-center justify-between gap-2">
-                                <span class="text-slate-500">ID:</span>
-                                <code class="font-mono font-medium text-slate-800">984 6161 8199</code>
-                            </p>
-                            <p class="flex items-center justify-between gap-2">
-                                <span class="text-slate-500">パスコード:</span>
-                                <code class="font-mono font-medium text-slate-800">CnNa3r</code>
-                            </p>
-                        </div>
-                    </div>
-                    <a href="#" class="block text-center bg-white hover:bg-brand-50 text-brand-700 border border-brand-300 font-semibold py-2 px-4 rounded-lg transition text-sm">リンクを開く</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- セクション5: ランチミーティング -->
-        <section id="lunch" class="bg-sky-50 rounded-2xl shadow-sm border border-sky-200 p-6 sm:p-8 scroll-mt-20">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <div class="flex items-center gap-3">
-                    <div class="p-2 bg-sky-100 text-sky-700 rounded-lg">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
-                        </svg>
-                    </div>
-                    <h2 class="text-xl sm:text-2xl font-bold text-brand-900">ランチミーティング</h2>
-                </div>
-                <span class="bg-white text-sky-800 border border-sky-300 px-3 py-1 rounded-full text-sm font-semibold">
-                    11:30 - 12:50
-                </span>
-            </div>
-            <p class="text-slate-700 leading-relaxed">
-                この時間は会議室１～４を開放します、ご自由に情報交換を行ってください。<br>
-                <span class="font-bold text-brand-900">会議室１のみ12:50には退出をお願いします。</span>
-            </p>
-        </section>
-
-        <!-- セクション6: 午後オープニング -->
-        <section id="afternoon-opening" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 scroll-mt-20">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pb-3 border-b-2 border-brand-100">
-                <div class="flex items-center gap-3">
-                    <div class="p-2 bg-brand-100 text-brand-700 rounded-lg">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
-                        </svg>
-                    </div>
-                    <h2 class="text-xl sm:text-2xl font-bold text-brand-900">午後オープニング</h2>
-                </div>
-                <span class="bg-brand-50 text-brand-800 border border-brand-200 px-3 py-1 rounded-full text-sm font-semibold">
-                    開始 13:00
-                </span>
-            </div>
-
-            <p class="text-slate-700 mb-4">オープニングは会議室１のリンクよりお入りください</p>
-
-            <div class="bg-brand-50 border border-brand-200 rounded-xl p-5 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="space-y-1.5">
-                    <p class="font-bold text-brand-900">会議室１</p>
-                    <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base">
-                        <span class="text-slate-600">ミーティング ID:</span>
-                        <code class="bg-white px-2.5 py-0.5 rounded border border-brand-200 font-mono text-brand-800">946 8891 1766</code>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base">
-                        <span class="text-slate-600">パスコード:</span>
-                        <code class="bg-white px-2.5 py-0.5 rounded border border-brand-200 font-mono text-brand-800">745037</code>
-                    </div>
-                </div>
-                <a href="#" class="shrink-0 inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 px-6 rounded-xl shadow-sm transition">
-                    会議室１のリンク
-                </a>
-            </div>
-
-            <p class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-slate-800 font-medium">
-                ポスター発表の説明（フェリス女学院中学校・高等学校　堺 和貴子）
-            </p>
-        </section>
-
-        <!-- セクション7: ポスター発表 -->
-        <section id="poster" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 scroll-mt-20">
-            <div class="flex items-center gap-3 mb-6 pb-3 border-b-2 border-brand-100">
-                <div class="p-2 bg-brand-100 text-brand-700 rounded-lg">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"></path>
-                    </svg>
-                </div>
-                <h2 class="text-xl sm:text-2xl font-bold text-brand-900">ポスター発表</h2>
-            </div>
-
-            <h3 class="text-lg font-bold text-slate-800 mb-3">参加方法の説明</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
-                    <h4 class="font-bold text-brand-800 mb-2">ポスターセッションの参加方法</h4>
-                    <p class="text-sm text-slate-700 leading-relaxed">
-                        ポスターセッションでは、zoomの会議室で、発表者の方の説明、質疑応答などインタラクティブな議論を行うことができます。プログラムをご覧になり、参加したいポスターセッションのzoom会議室にご参加ください。ぜひ、積極的な質問をお願いします。
-                    </p>
-                </div>
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
-                    <h4 class="font-bold text-brand-800 mb-2">ポスターの閲覧方法</h4>
-                    <p class="text-sm text-slate-700 leading-relaxed">
-                        ポスターの閲覧はいつでも可能です。ポスターをご覧になったら、ポスター横のコメントボードにフィードバックをぜひお願いいたします。コメントには、所属やお名前、必要に応じて連絡先などもご記入ください。
-                    </p>
-                </div>
-            </div>
-
-            <h3 class="text-lg font-bold text-slate-800 mb-3">タイムテーブル</h3>
-            <!-- 【編集箇所】ポスター発表タイムテーブルをここに挿入してください -->
-            <div class="bg-amber-50/70 border-2 border-dashed border-amber-300 rounded-xl p-8 text-center text-amber-800 mb-8">
-                <p class="font-bold text-base mb-1">（タイムテーブル貼る）</p>
-                <p class="text-xs text-amber-700">※ここにポスターセッションのタイムテーブルを挿入してください。</p>
-            </div>
-
-            <h3 class="text-lg font-bold text-slate-800 mb-4">ポスターページへのリンクと会議室の案内</h3>
-            <div class="mb-6">
-                <a href="#" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-sky-600 hover:bg-sky-700 text-white font-bold py-3.5 px-8 rounded-xl shadow-sm transition">
-                    ポスター発表紹介ページはこちらから
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                    </svg>
-                </a>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <!-- 会議室1 -->
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between">
-                    <div>
-                        <h4 class="font-bold text-brand-900 mb-2">会議室１</h4>
-                        <div class="text-xs space-y-1.5 mb-3">
-                            <p><span class="text-slate-500">ID:</span> <code class="font-mono font-semibold text-slate-800">946 8891 1766</code></p>
-                            <p><span class="text-slate-500">パスコード:</span> <code class="font-mono font-semibold text-slate-800">745037</code></p>
-                        </div>
-                    </div>
-                    <a href="#" class="block text-center bg-white hover:bg-brand-50 text-brand-700 border border-brand-300 font-semibold py-2 px-3 rounded-lg transition text-xs">リンクを開く</a>
-                </div>
-
-                <!-- 会議室2 -->
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between">
-                    <div>
-                        <h4 class="font-bold text-brand-900 mb-2">会議室２</h4>
-                        <div class="text-xs space-y-1.5 mb-3">
-                            <p><span class="text-slate-500">ID:</span> <code class="font-mono font-semibold text-slate-800">927 5857 0368</code></p>
-                            <p><span class="text-slate-500">パスコード:</span> <code class="font-mono font-semibold text-slate-800">603909</code></p>
-                        </div>
-                    </div>
-                    <a href="#" class="block text-center bg-white hover:bg-brand-50 text-brand-700 border border-brand-300 font-semibold py-2 px-3 rounded-lg transition text-xs">リンクを開く</a>
-                </div>
-
-                <!-- 会議室3 -->
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between">
-                    <div>
-                        <h4 class="font-bold text-brand-900 mb-2">会議室３</h4>
-                        <div class="text-xs space-y-1.5 mb-3">
-                            <p><span class="text-slate-500">ID:</span> <code class="font-mono font-semibold text-slate-800">984 6161 8199</code></p>
-                            <p><span class="text-slate-500">パスコード:</span> <code class="font-mono font-semibold text-slate-800">CnNa3r</code></p>
-                        </div>
-                    </div>
-                    <a href="#" class="block text-center bg-white hover:bg-brand-50 text-brand-700 border border-brand-300 font-semibold py-2 px-3 rounded-lg transition text-xs">リンクを開く</a>
-                </div>
-
-                <!-- 会議室4 -->
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between">
-                    <div>
-                        <h4 class="font-bold text-brand-900 mb-2">会議室４</h4>
-                        <div class="text-xs space-y-1.5 mb-3">
-                            <p><span class="text-slate-500">ID:</span> <code class="font-mono font-semibold text-slate-800">999 387 0291</code></p>
-                            <p><span class="text-slate-500">パスコード:</span> <code class="font-mono font-semibold text-slate-800">zoomnomi</code></p>
-                        </div>
-                    </div>
-                    <a href="#" class="block text-center bg-white hover:bg-brand-50 text-brand-700 border border-brand-300 font-semibold py-2 px-3 rounded-lg transition text-xs">リンクを開く</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- セクション8: 指導・講評 -->
-        <section id="lecture" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 scroll-mt-20">
-            <div class="flex items-center gap-3 mb-6 pb-3 border-b-2 border-brand-100">
-                <div class="p-2 bg-brand-100 text-brand-700 rounded-lg">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
-                    </svg>
-                </div>
-                <h2 class="text-xl sm:text-2xl font-bold text-brand-900">指導・講評</h2>
-            </div>
-
-            <p class="text-slate-700 mb-4 font-medium">指導講評の会議室の案内：会議室１で行います</p>
-
-            <div class="bg-brand-50 border border-brand-200 rounded-xl p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="space-y-1.5">
-                    <p class="font-bold text-brand-900">会議室１</p>
-                    <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base">
-                        <span class="text-slate-600">ミーティング ID:</span>
-                        <code class="bg-white px-2.5 py-0.5 rounded border border-brand-200 font-mono text-brand-800">946 8891 1766</code>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base">
-                        <span class="text-slate-600">パスコード:</span>
-                        <code class="bg-white px-2.5 py-0.5 rounded border border-brand-200 font-mono text-brand-800">745037</code>
-                    </div>
-                </div>
-                <a href="#" class="shrink-0 inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 px-6 rounded-xl shadow-sm transition">
-                    会議室１のリンク
-                </a>
-            </div>
-
-            <ol class="space-y-4 list-decimal list-inside bg-slate-50 rounded-xl p-5 sm:p-6 border border-slate-200 text-slate-800">
-                <li class="leading-relaxed">
-                    <span class="font-bold text-brand-900">講演:</span> 国立教育政策研究所教育課程研究センター　研究開発部教育課程調査官 須藤祥代氏 「情報科をめぐる状況」
-                    <a href="#" class="inline-flex items-center gap-1 ml-2 mt-1 sm:mt-0 text-sm font-semibold text-brand-600 hover:text-brand-800 underline decoration-brand-300 underline-offset-4">
-                        配布資料リンク
-                    </a>
-                </li>
-                <li class="leading-relaxed">
-                    <span class="font-bold text-brand-900">指導講評:</span> 神奈川県教育委員会　教育局指導部高校教育課　指導主事
-                </li>
-                <li class="leading-relaxed">
-                    <span class="font-bold text-brand-900">指導講評:</span> 総合教育センター　指導担当主事
-                </li>
-                <li class="leading-relaxed">
-                    <span class="font-bold text-brand-900">閉会の挨拶:</span> 神奈川県情報部会　柴田 功　部会長
-                </li>
-                <li class="leading-relaxed">
-                    <span class="font-bold text-brand-900">運営からのお知らせ</span>
-                    <ul class="mt-2 ml-6 text-sm sm:text-base text-slate-700">
-                        <li>・アンケートについて　神奈川県立神奈川総合産業高等学校　大石智広</li>
-                    </ul>
-                </li>
-            </ol>
-        </section>
-
-        <!-- セクション9: アンケート -->
-        <section id="survey" class="bg-gradient-to-br from-brand-800 to-brand-900 text-white rounded-2xl shadow-md p-8 sm:p-10 text-center scroll-mt-20">
-            <h2 class="text-2xl sm:text-3xl font-bold mb-4">アンケート</h2>
-            <p class="text-sky-100 max-w-2xl mx-auto leading-relaxed mb-8">
-                以下のリンクからアンケートの回答をお願いいたします。<br>
-                参加者の皆様からのフィードバックをもとに、今後の運営にいかしてまいりたいと考えております。
-            </p>
-            <!-- 【編集箇所】アンケートURLを href="#" に差し替えてください -->
-            <a href="#" class="inline-flex items-center justify-center gap-2 bg-white text-brand-900 hover:bg-sky-50 font-bold text-lg py-4 px-10 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
-                <svg class="w-6 h-6 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
-                </svg>
-                アンケートに回答する
-            </a>
-        </section>
-
-    </main>
-
-    <!-- フッター -->
-    <footer class="bg-slate-900 text-slate-400 text-center py-8 px-4 mt-12">
-        <p class="text-sm font-medium text-slate-300 mb-1">神奈川県高等学校教科研究会情報部会</p>
-        <p class="text-xs">情報科実践事例 報告会2026（2026年12月25日）</p>
-    </footer>
-
-    <!-- クリップボードコピー用スクリプト -->
-    <script>
-        function copyText(text, message) {
-            const textarea = document.createElement('textarea');
-            textarea.value = text;
-            textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
-            document.body.appendChild(textarea);
-            textarea.select();
-            try {
-                document.execCommand('copy');
-                showToast(message || 'コピーしました');
-            } catch (err) {
-                showToast('コピーに失敗しました');
-            }
-            document.body.removeChild(textarea);
-        }
-
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            const toastMessage = document.getElementById('toast-message');
-            toastMessage.textContent = message;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            toast.classList.add('translate-y-0', 'opacity-100');
-
-            setTimeout(() => {
-                toast.classList.remove('translate-y-0', 'opacity-100');
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 2200);
-        }
-    </script>
+<script>
+function copyText(text, message){
+  const done = ok => showToast(ok ? (message || 'コピーしました') : 'コピーに失敗しました');
+  if (navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(() => done(true), () => done(false));
+    return;
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { done(document.execCommand('copy')); } catch { done(false); }
+  ta.remove();
+}
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200);
+}
+</script>
 </body>
 </html>
