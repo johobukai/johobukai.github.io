@@ -7,151 +7,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<style>
-:root{
-  --red:#d2413e;        /* 章見出しの帯 */
-  --red-line:#f0504a;   /* タイトル下の線 */
-  --gray:#f4f4f4;       /* 小見出しの帯 */
-  --ink:#1f1f1f;
-  --text:#212121;
-  --muted:#5f6368;
-  --mint:#bfe9e1;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;color:var(--text);font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;font-weight:500;line-height:1.8;background:#fff;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-code{font-family:inherit;font-weight:700;letter-spacing:.04em}
-
-/* ---------- 上部バー ---------- */
-.topbar{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.topbar-in{display:flex;align-items:center;gap:20px;height:56px;padding:0 16px;max-width:1280px;margin:0 auto}
-.topbar .site{font-weight:700;font-size:17px;color:#3c4043;text-decoration:none;white-space:nowrap}
-.topbar nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-.topbar nav::-webkit-scrollbar{display:none}
-.topbar nav a{font-size:14px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:4px;white-space:nowrap}
-.topbar nav a:hover{background:#f1f3f4;color:var(--ink)}
-.topbar nav a.ext{color:var(--red);font-weight:700;border:1px solid var(--red);margin-left:4px}
-.topbar nav a.ext:hover{background:var(--red);color:#fff}
-.topbar nav a.ext span[aria-hidden]{margin-left:3px;font-size:12px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* ---------- ヒーロー ---------- */
-.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#d3f1eb 0%,var(--mint) 55%,#c7ece6 100%);text-align:center;padding:96px 20px 110px}
-.hero svg.balloons{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero-in{position:relative}
-.hero .org{font-size:clamp(16px,2.6vw,26px);font-weight:900;color:var(--ink);margin:0 0 18px}
-.hero h1{font-size:clamp(44px,9vw,96px);font-weight:900;line-height:1.18;color:var(--ink);margin:0;letter-spacing:.02em}
-.hero .rule{width:min(560px,80%);height:9px;background:var(--red-line);margin:22px auto 26px}
-.hero .date{font-size:clamp(24px,4vw,38px);font-weight:900;color:var(--ink);margin:0}
-.hero .meta{font-size:clamp(15px,2vw,19px);font-weight:700;color:var(--ink);margin:10px 0 0}
-
-/* ---------- キャッチコピー ---------- */
-.catch{text-align:center;padding:64px 20px 56px}
-.catch h2{font-size:clamp(22px,3.6vw,38px);font-weight:900;color:var(--ink);line-height:1.7;margin:0 0 14px}
-.catch p{margin:0;font-weight:700}
-/* 【編集箇所】キャッチコピーが決まったら、class="placeholder" を外してください */
-.placeholder{display:inline-block;border:2px dashed #e0a5a3;border-radius:8px;padding:6px 18px;color:#a33}
-
-/* ---------- 章見出し（赤い帯） ---------- */
-.band{background:var(--red);color:#fff;text-align:center;padding:30px 20px;margin:0}
-.band h2{margin:0;font-size:clamp(22px,3.4vw,32px);font-weight:900;letter-spacing:.04em}
-.band .time{font-size:.85em;margin-left:.8em;white-space:nowrap}
-
-/* ---------- 小見出し（グレーの帯） ---------- */
-.sub{background:var(--gray);text-align:center;padding:26px 20px;margin:0}
-.sub h3{margin:0;font-size:17px;font-weight:700;color:var(--text)}
-
-/* ---------- 本文 ---------- */
-.body{max-width:900px;margin:0 auto;padding:36px 24px 44px}
-.body p{margin:0 0 .6em}
-.body ul,.body ol{margin:0;padding-left:1.4em}
-.body li{margin:.3em 0}
-
-/* タイムテーブル */
-.tt{border-collapse:collapse;margin:0 auto;font-size:17px}
-.tt td{padding:6px 18px;vertical-align:top}
-.tt td:first-child{font-weight:700;letter-spacing:.12em;text-align:right;white-space:nowrap}
-
-/* リンクの並び（昨年サイトの下線リンク） */
-.linkrow{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 56px;padding:30px 24px;text-align:center}
-.linkrow a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
-.linkrow a:hover{color:var(--red)}
-
-/* Zoom情報 */
-.zoom{margin:0 0 1.2em}
-.zoom .lead a{text-decoration:underline;text-underline-offset:3px}
-.copy{font:inherit;font-size:12px;font-weight:700;margin-left:8px;padding:1px 8px;border:1px solid #bbb;border-radius:4px;background:#fff;color:var(--muted);cursor:pointer;vertical-align:1px}
-.copy:hover{border-color:var(--red);color:var(--red)}
-.rooms{list-style:square}
-.rooms li{display:flex;flex-wrap:wrap;gap:4px 28px}
-.rooms a{text-decoration:underline;text-underline-offset:3px}
-
-/* 説明文の2列 */
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.cols h4{margin:0 0 6px;font-size:17px;font-weight:900}
-
-/* 画像 */
-.figure{margin:0;text-align:center}
-.figure img{max-width:100%;height:auto;border:1px solid #ddd;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.figure.tall img{width:720px}
-.figure figcaption{font-size:14px;color:var(--muted);margin-top:10px}
-
-/* 未作成の差し込み枠 */
-.slot{border:2px dashed #e7c27a;background:#fffaf0;border-radius:8px;padding:28px;text-align:center;color:#8a6116}
-.slot small{display:block;font-weight:500}
-
-/* ボタン（ポスター・アンケート） */
-.btn{display:inline-block;background:var(--red);color:#fff;font-weight:900;text-decoration:none;padding:14px 36px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.15);transition:transform .15s,background .15s}
-.btn:hover{background:#b8322f;transform:translateY(-1px)}
-.center{text-align:center}
-
-footer{background:var(--gray);text-align:center;padding:30px 20px;font-size:14px;color:var(--muted)}
-footer p{margin:0}
-
-/* コピー完了トースト */
-#toast{position:fixed;right:20px;bottom:20px;z-index:50;background:#323232;color:#fff;padding:10px 18px;border-radius:6px;font-size:14px;opacity:0;transform:translateY(16px);transition:.25s;pointer-events:none}
-#toast.show{opacity:1;transform:none}
-
-@media(max-width:700px){
-  .topbar nav{display:none}
-  .hero{padding:72px 16px 84px}
-  .hero svg.balloons{display:none}
-  .hero{background:
-    radial-gradient(14px 16px at 6% 18%, rgba(255,255,255,.85) 90%, transparent 100%),
-    radial-gradient(40px 48px at 9% 22%, #f7b6c0 96%, transparent 100%),
-    radial-gradient(10px 12px at 89% 10%, rgba(255,255,255,.85) 90%, transparent 100%),
-    radial-gradient(32px 38px at 92% 13%, #c9b8f3 96%, transparent 100%),
-    radial-gradient(12px 14px at 91% 76%, rgba(255,255,255,.85) 90%, transparent 100%),
-    radial-gradient(36px 43px at 94% 80%, #f6d98a 96%, transparent 100%),
-    radial-gradient(28px 34px at 6% 88%, #9fdfd3 96%, transparent 100%),
-    linear-gradient(160deg,#d3f1eb 0%,var(--mint) 55%,#c7ece6 100%)}
-  .cols{grid-template-columns:1fr}
-  .tt{font-size:15px}.tt td{padding:5px 8px}
-  .linkrow{gap:14px 28px}
-}
-</style>
+<link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-page="home" data-root="">
 
-<div id="toast" role="status"></div>
-
-<!-- 上部バー -->
-<header class="topbar">
-  <div class="topbar-in">
-    <a class="site" href="#top">情報科実践事例報告会2026</a>
-    <nav>
-      <a href="#overview">全体案内</a>
-      <a href="#opening">オープニング</a>
-      <a href="#ondemand">オンデマンド</a>
-      <a href="#roundtable">座談会</a>
-      <a href="#poster">ポスター</a>
-      <a href="#lecture">指導・講評</a>
-      <a href="#survey">アンケート</a>
-      <a class="ext" href="https://padlet.com/momoppu/2026-s023wafrajvmlw3zymw7" target="_blank" rel="noopener">コミュニケーション<span aria-hidden="true">↗</span><span class="sr">（Padletが新しいタブで開きます）</span></a>
-    </nav>
-  </div>
-</header>
+<!-- 上部バー：中身は assets/site.js が入れます -->
+<header class="topbar" id="topbar"></header>
 
 <!-- ヒーロー -->
 <section id="top" class="hero">
@@ -200,27 +61,21 @@ footer p{margin:0}
   <div class="sub"><h3>タイムテーブル</h3></div>
   <div class="body">
     <table class="tt">
-      <tr><td>9:00～9:15</td><td>オープニング（ZOOM）</td></tr>
-      <tr><td>9:15～11:30</td><td>オンデマンド発表（YouTube）</td></tr>
-      <tr><td>10:10～11:30</td><td>オンデマンド座談会（ZOOM）</td></tr>
-      <tr><td>11:30～12:50</td><td>ランチ交流タイム（ZOOM）</td></tr>
-      <tr><td>12:55～13:00</td><td>午後の部開会（ZOOM）</td></tr>
-      <tr><td>13:00～15:20</td><td>オンラインポスター発表（ZOOM）</td></tr>
-      <tr><td>15:40～16:30</td><td>講演・指導講評（ZOOM）</td></tr>
-      <tr><td>16:30～17:00</td><td>指導講評・クロージング</td></tr>
+      <tr><td>9:00～9:15</td><td><a href="#opening">オープニング（ZOOM）</a></td></tr>
+      <tr><td>9:15～11:30</td><td><a href="#ondemand">オンデマンド発表（YouTube）</a></td></tr>
+      <tr><td>10:10～11:30</td><td><a href="#roundtable">オンデマンド座談会（ZOOM）</a></td></tr>
+      <tr><td>11:30～12:50</td><td><a href="#lunch">ランチ交流タイム（ZOOM）</a></td></tr>
+      <tr><td>12:55～13:00</td><td><a href="#afternoon-opening">午後の部開会（ZOOM）</a></td></tr>
+      <tr><td>13:00～15:20</td><td><a href="#poster">オンラインポスター発表（ZOOM）</a></td></tr>
+      <tr><td>15:40～16:30</td><td><a href="#lecture">講演・指導講評（ZOOM）</a></td></tr>
+      <tr><td>16:30～17:00</td><td><a href="#lecture">指導講評・クロージング</a></td></tr>
     </table>
-  </div>
-  <div class="sub"><h3>各ページへのリンク</h3></div>
-  <div class="linkrow">
-    <a href="ondemand/#A">オンデマンドA</a>
-    <a href="ondemand/#B">オンデマンドB</a>
-    <a href="ondemand/#C">オンデマンドC</a>
-    <a href="poster/">ポスター</a>
+    <p class="tt-note">項目を押すと、その案内（Zoomのリンクなど）へ移動します。</p>
   </div>
   <div class="sub" id="communication"><h3>コミュニケーション</h3></div>
   <div class="body center">
     <p>交流にはPadletを使います。以下のリンクからご参加ください。</p>
-    <p style="margin-top:20px"><a class="btn" href="https://padlet.com/momoppu/2026-s023wafrajvmlw3zymw7" target="_blank" rel="noopener">Padletを開く ↗</a></p>
+    <p style="margin-top:20px"><a class="btn" data-href="padlet" href="#" target="_blank" rel="noopener">Padletを開く ↗</a></p>
   </div>
 </section>
 
@@ -229,10 +84,9 @@ footer p{margin:0}
   <div class="band"><h2>オープニング<span class="time">開場 8:50　開始 9:00</span></h2></div>
   <div class="body">
     <div class="zoom">
-      <!-- 【編集箇所】Zoom URLを href="#" に差し替えてください -->
-      <p class="lead"><a href="#">オープニングはこちらのZOOMのリンクよりお入りください</a></p>
-      <p>ミーティング ID：<code>946 8891 1766</code><button class="copy" onclick="copyText('94688911766','ミーティングIDをコピーしました')">コピー</button></p>
-      <p>パスコード：<code>745037</code><button class="copy" onclick="copyText('745037','パスコードをコピーしました')">コピー</button></p>
+      <p class="lead"><a data-room-link="1" href="#">オープニングはこちらのZOOMのリンクよりお入りください</a></p>
+      <p>ミーティング ID：<code data-room-id="1"></code><button class="copy" data-copy="1:id">コピー</button></p>
+      <p>パスコード：<code data-room-pass="1"></code><button class="copy" data-copy="1:pass">コピー</button></p>
     </div>
     <p><b>〇オープニングトーク</b></p>
     <table class="tt" style="margin:0">
@@ -244,16 +98,16 @@ footer p{margin:0}
 
 <!-- ===== オンデマンド発表 ===== -->
 <section id="ondemand">
-  <div class="band"><h2>オンデマンド発表</h2></div>
+  <div class="band"><h2>オンデマンド発表<span class="time">9:15～11:30</span></h2></div>
   <div class="sub"><h3>オンデマンド発表一覧</h3></div>
   <div class="body">
-    <!-- 画像を差し替えるときは assets/img/ondemand-list.jpg を上書きしてください -->
     <figure class="figure tall">
       <a href="assets/img/ondemand-list.jpg" target="_blank" rel="noopener"><img src="assets/img/ondemand-list.jpg" width="719" height="1209" loading="lazy" alt="オンデマンド発表一覧（A-01〜A-17、B-01〜B-06、C-01〜C-06、D-01の発表番号・タイトル・発表者）"></a>
       <figcaption>画像をクリックすると拡大して表示します。各発表の動画は下のオンデマンドA〜Cのページから視聴できます。</figcaption>
     </figure>
+    <p class="center" style="margin-top:26px"><a class="btn" href="ondemand/">オンデマンド発表のページへ →</a></p>
   </div>
-  <div class="linkrow">
+  <div class="linkrow" style="padding-top:0">
     <a href="ondemand/#A">オンデマンドA</a>
     <a href="ondemand/#B">オンデマンドB</a>
     <a href="ondemand/#C">オンデマンドC</a>
@@ -265,28 +119,23 @@ footer p{margin:0}
   <div class="sub"><h3>座談会タイムテーブル</h3></div>
   <div class="body">
     <p class="center" style="margin-bottom:18px"><b>10:10〜11:30</b>　Zoomの会議室ごとに、発表者のお話をうかがいます。</p>
-    <!-- 画像を差し替えるときは assets/img/roundtable.jpg を上書きしてください -->
     <figure class="figure">
       <a href="assets/img/roundtable.jpg" target="_blank" rel="noopener"><img src="assets/img/roundtable.jpg" width="960" height="540" loading="lazy" alt="座談会タイムテーブル。会議室1（情報科全般）：10:10 A-04・08谷川佳隆、A-09林正隆／10:40 A-05滝藤慎介、A-10大澤凌／11:10 A-06畑中駿佑、A-15浅井雄大。会議室2（情報科全般・ネットワーク）：10:10 A-07飯田健太郎、A-11小山田進／10:40 A-12武善紀之、D-01鎌田高徳。会議室3（問題解決・プログラム）：10:10 B-03杉山大海、B-05堺和貴子／10:40 B-04井上恵太、B-06窪北耕治／11:10 C-01小原格、C-03長谷川友彦"></a>
     </figure>
   </div>
   <div class="body" style="padding-top:0">
     <p><b>各会議室のリンク・ミーティングIDとパスコード</b></p>
-    <!-- 【編集箇所】各会議室のZoom URLを href="#" に差し替えてください -->
-    <ul class="rooms">
-      <li><span>会議室１：<a href="#">リンク</a></span><span>ミーティングID：<code>946 8891 1766</code></span><span>パスコード：<code>745037</code></span></li>
-      <li><span>会議室２：<a href="#">リンク</a></span><span>ミーティングID：<code>927 5857 0368</code></span><span>パスコード：<code>603909</code></span></li>
-      <li><span>会議室３：<a href="#">リンク</a></span><span>ミーティングID：<code>984 6161 8199</code></span><span>パスコード：<code>CnNa3r</code></span></li>
-    </ul>
+    <ul class="rooms" data-rooms="1,2,3"></ul>
   </div>
 </section>
 
-<!-- ===== ランチミーティング ===== -->
+<!-- ===== ランチ交流タイム ===== -->
 <section id="lunch">
   <div class="band"><h2>ランチ交流タイム<span class="time">11:30-12:50</span></h2></div>
   <div class="body">
     <p>この時間は会議室１～４を開放します、ご自由に情報交換を行ってください。</p>
     <p><b>会議室１のみ12:50には退出をお願いします。</b></p>
+    <ul class="rooms" data-rooms="1,2,3,4" style="margin-top:14px"></ul>
   </div>
 </section>
 
@@ -295,9 +144,9 @@ footer p{margin:0}
   <div class="band"><h2>午後オープニング<span class="time">開始 12:55</span></h2></div>
   <div class="body">
     <div class="zoom">
-      <p class="lead"><a href="#">オープニングは会議室１のリンクよりお入りください</a></p>
-      <p>ミーティング ID：<code>946 8891 1766</code></p>
-      <p>パスコード：<code>745037</code></p>
+      <p class="lead"><a data-room-link="1" href="#">オープニングは会議室１のリンクよりお入りください</a></p>
+      <p>ミーティング ID：<code data-room-id="1"></code></p>
+      <p>パスコード：<code data-room-pass="1"></code></p>
     </div>
     <p>ポスター発表の説明（フェリス女学院中学校・高等学校　堺 和貴子）</p>
   </div>
@@ -305,7 +154,7 @@ footer p{margin:0}
 
 <!-- ===== ポスター発表 ===== -->
 <section id="poster">
-  <div class="band"><h2>ポスター発表</h2></div>
+  <div class="band"><h2>ポスター発表<span class="time">13:00～15:20</span></h2></div>
   <div class="sub"><h3>参加方法の説明</h3></div>
   <div class="body">
     <div class="cols">
@@ -321,37 +170,29 @@ footer p{margin:0}
   </div>
   <div class="sub"><h3>タイムテーブル</h3></div>
   <div class="body">
-    <p class="center" style="margin-bottom:18px"><b>13:00〜15:20</b>　3つのグループに分かれて、各会議室で発表します。</p>
-    <!-- 画像を差し替えるときは assets/img/poster-timetable.jpg を上書きしてください -->
     <figure class="figure">
       <a href="assets/img/poster-timetable.jpg" target="_blank" rel="noopener"><img src="assets/img/poster-timetable.jpg" width="1280" height="720" loading="lazy" alt="ポスターセッションのタイムテーブル。1st Group 13:00〜13:40：第1会議室 P-11「情報Ⅰ」カリキュラムの見直し（法政大学第二中・高等学校 佐々木健太）、第2会議室 P-12 事例「生成AIさん、発表スライドを評価してください！」（三重県立津東高等学校 池畑陽介）、第3会議室 P-13 AIエージェントを用いた体験型Web教材開発（横浜市立横浜サイエンスフロンティア高等学校 呉桂一）。2nd Group 13:50〜14:30：第1会議室 P-21 micro:bitでつなぐ情報Ⅰの学び（私立樟蔭中学校・高等学校 川浪隆之）、第2会議室 P-22 AIが提案し、教師が選ぶ（富山県立桜井高等学校 福田匡孝）、第3会議室 P-23 高校「情報Ⅰ」における学習者の理解に応じた段階的プログラミング学習の実践（城西大学附属城西中学高等学校 小川博之）。3rd Group 14:40〜15:20：第1会議室 P-31 生成AIとの対話の過程を評価する情報科の授業実践（関西創価高等学校 辻誠一）、第2会議室 P-32 文献調査の結果を踏まえて仮説を立てるアンケート実習の実践（関西創価高等学校 北村祐稀）、第3会議室 P-33 最新AIの「驚異の性能」を、情報Ⅰの学びにどう生かすか（青山学院中等部・青山学院大学 安藤昇）"></a>
       <figcaption>画像をクリックすると拡大して表示します。</figcaption>
     </figure>
+    <p class="center" style="margin-top:26px"><a class="btn" href="poster/">ポスター発表のページへ →</a></p>
   </div>
-  <div class="sub"><h3>ポスターページへのリンクと会議室の案内</h3></div>
-  <div class="body">
-    <p class="center" style="margin-bottom:28px"><a class="btn" href="poster/">ポスター発表紹介ページはこちらから →</a></p>
-    <!-- 【編集箇所】各会議室のZoom URLを href="#" に差し替えてください -->
-    <ul class="rooms">
-      <li><span>会議室１：<a href="#">リンク</a></span><span>ミーティングID：<code>946 8891 1766</code></span><span>パスコード：<code>745037</code></span></li>
-      <li><span>会議室２：<a href="#">リンク</a></span><span>ミーティングID：<code>927 5857 0368</code></span><span>パスコード：<code>603909</code></span></li>
-      <li><span>会議室３：<a href="#">リンク</a></span><span>ミーティングID：<code>984 6161 8199</code></span><span>パスコード：<code>CnNa3r</code></span></li>
-      <li><span>会議室４：<a href="#">リンク</a></span><span>ミーティングID：<code>999 387 0291</code></span><span>パスコード：<code>zoomnomi</code></span></li>
-    </ul>
+  <div class="body" style="padding-top:0">
+    <p><b>各会議室のリンク・ミーティングIDとパスコード</b></p>
+    <ul class="rooms" data-rooms="1,2,3,4"></ul>
   </div>
 </section>
 
 <!-- ===== 指導・講評 ===== -->
 <section id="lecture">
-  <div class="band"><h2>指導・講評</h2></div>
+  <div class="band"><h2>講演・指導講評<span class="time">15:40～17:00</span></h2></div>
   <div class="body">
     <div class="zoom">
-      <p class="lead"><a href="#">指導講評の会議室の案内：会議室１で行います</a></p>
-      <p>ミーティング ID：<code>946 8891 1766</code></p>
-      <p>パスコード：<code>745037</code></p>
+      <p class="lead"><a data-room-link="1" href="#">講演・指導講評は会議室１で行います</a></p>
+      <p>ミーティング ID：<code data-room-id="1"></code></p>
+      <p>パスコード：<code data-room-pass="1"></code></p>
     </div>
     <ol>
-      <li><b>講演：</b>国立教育政策研究所教育課程研究センター　研究開発部教育課程調査官 須藤祥代氏 「情報科をめぐる状況」　<a href="#" style="font-weight:700">配布資料リンク</a></li>
+      <li><b>講演：</b>国立教育政策研究所教育課程研究センター　研究開発部教育課程調査官 須藤祥代氏 「情報科をめぐる状況」　<!-- 【編集箇所】配布資料のURL --><a href="#" style="font-weight:700">配布資料リンク</a></li>
       <li><b>指導講評：</b>神奈川県教育委員会　教育局指導部高校教育課　指導主事</li>
       <li><b>指導講評：</b>総合教育センター　指導担当主事</li>
       <li><b>閉会の挨拶：</b>神奈川県情報部会　柴田 功　部会長</li>
@@ -365,8 +206,7 @@ footer p{margin:0}
   <div class="band"><h2>アンケート</h2></div>
   <div class="body center">
     <p>以下のリンクからアンケートの回答をお願いいたします。<br>参加者の皆様からのフィードバックをもとに、今後の運営にいかしてまいりたいと考えております。</p>
-    <!-- 【編集箇所】アンケートURLを href="#" に差し替えてください -->
-    <p style="margin-top:24px"><a class="btn" href="#">アンケートに回答する</a></p>
+    <p style="margin-top:24px"><a class="btn" data-href="survey" href="#" target="_blank" rel="noopener">アンケートに回答する</a></p>
   </div>
 </section>
 
@@ -375,24 +215,6 @@ footer p{margin:0}
   <p>情報科実践事例 報告会2026（2026年12月25日）</p>
 </footer>
 
-<script>
-function copyText(text, message){
-  const done = ok => showToast(ok ? (message || 'コピーしました') : 'コピーに失敗しました');
-  if (navigator.clipboard && window.isSecureContext){
-    navigator.clipboard.writeText(text).then(() => done(true), () => done(false));
-    return;
-  }
-  const ta = document.createElement('textarea');
-  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-  document.body.appendChild(ta); ta.select();
-  try { done(document.execCommand('copy')); } catch { done(false); }
-  ta.remove();
-}
-function showToast(msg){
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200);
-}
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>
