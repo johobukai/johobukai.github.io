@@ -31,6 +31,10 @@ code{font-family:inherit;font-weight:700;letter-spacing:.04em}
 .topbar nav::-webkit-scrollbar{display:none}
 .topbar nav a{font-size:14px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:4px;white-space:nowrap}
 .topbar nav a:hover{background:#f1f3f4;color:var(--ink)}
+.topbar nav a.ext{color:var(--red);font-weight:700;border:1px solid var(--red);margin-left:4px}
+.topbar nav a.ext:hover{background:var(--red);color:#fff}
+.topbar nav a.ext span[aria-hidden]{margin-left:3px;font-size:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- ヒーロー ---------- */
 .hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#d3f1eb 0%,var(--mint) 55%,#c7ece6 100%);text-align:center;padding:96px 20px 110px}
@@ -144,6 +148,7 @@ footer p{margin:0}
       <a href="#poster">ポスター</a>
       <a href="#lecture">指導・講評</a>
       <a href="#survey">アンケート</a>
+      <a class="ext" href="https://padlet.com/momoppu/2026-s023wafrajvmlw3zymw7" target="_blank" rel="noopener">コミュニケーション<span aria-hidden="true">↗</span><span class="sr">（Padletが新しいタブで開きます）</span></a>
     </nav>
   </div>
 </header>
@@ -211,6 +216,11 @@ footer p{margin:0}
     <a href="ondemand/#B">オンデマンドB</a>
     <a href="ondemand/#C">オンデマンドC</a>
     <a href="poster/">ポスター</a>
+  </div>
+  <div class="sub" id="communication"><h3>コミュニケーション</h3></div>
+  <div class="body center">
+    <p>交流にはPadletを使います。以下のリンクからご参加ください。</p>
+    <p style="margin-top:20px"><a class="btn" href="https://padlet.com/momoppu/2026-s023wafrajvmlw3zymw7" target="_blank" rel="noopener">Padletを開く ↗</a></p>
   </div>
 </section>
 
@@ -320,7 +330,7 @@ footer p{margin:0}
   </div>
   <div class="sub"><h3>ポスターページへのリンクと会議室の案内</h3></div>
   <div class="body">
-    <p class="center" style="margin-bottom:28px"><a class="btn" href="joho2026-poster/">ポスター発表紹介ページはこちらから →</a></p>
+    <p class="center" style="margin-bottom:28px"><a class="btn" href="poster/">ポスター発表紹介ページはこちらから →</a></p>
     <!-- 【編集箇所】各会議室のZoom URLを href="#" に差し替えてください -->
     <ul class="rooms">
       <li><span>会議室１：<a href="#">リンク</a></span><span>ミーティングID：<code>946 8891 1766</code></span><span>パスコード：<code>745037</code></span></li>
