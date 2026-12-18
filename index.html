@@ -40,6 +40,7 @@ code{font-family:inherit;font-weight:700;letter-spacing:.04em}
 .hero h1{font-size:clamp(44px,9vw,96px);font-weight:900;line-height:1.18;color:var(--ink);margin:0;letter-spacing:.02em}
 .hero .rule{width:min(560px,80%);height:9px;background:var(--red-line);margin:22px auto 26px}
 .hero .date{font-size:clamp(24px,4vw,38px);font-weight:900;color:var(--ink);margin:0}
+.hero .meta{font-size:clamp(15px,2vw,19px);font-weight:700;color:var(--ink);margin:10px 0 0}
 
 /* ---------- キャッチコピー ---------- */
 .catch{text-align:center;padding:64px 20px 56px}
@@ -85,6 +86,12 @@ code{font-family:inherit;font-weight:700;letter-spacing:.04em}
 /* 説明文の2列 */
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .cols h4{margin:0 0 6px;font-size:17px;font-weight:900}
+
+/* 画像 */
+.figure{margin:0;text-align:center}
+.figure img{max-width:100%;height:auto;border:1px solid #ddd;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.figure.tall img{width:720px}
+.figure figcaption{font-size:14px;color:var(--muted);margin-top:10px}
 
 /* 未作成の差し込み枠 */
 .slot{border:2px dashed #e7c27a;background:#fffaf0;border-radius:8px;padding:28px;text-align:center;color:#8a6116}
@@ -173,13 +180,13 @@ footer p{margin:0}
     <h1>情報科実践事例<br>報告会2026</h1>
     <div class="rule"></div>
     <p class="date">2026年12月25日</p>
+    <p class="meta">9:00〜17:00　ZOOM＋YouTube＋Padlet</p>
   </div>
 </section>
 
 <!-- キャッチコピー -->
 <section class="catch">
-  <!-- 【編集箇所】キャッチコピー -->
-  <h2><span class="placeholder">今年のキャッチコピー入れる（柴田先生？）</span></h2>
+  <h2>悩みの持ち込み、大歓迎。<br>みんなの実践が、あなたのヒントに。</h2>
 </section>
 
 <!-- ===== 全体のご案内 ===== -->
@@ -188,16 +195,14 @@ footer p{margin:0}
   <div class="sub"><h3>タイムテーブル</h3></div>
   <div class="body">
     <table class="tt">
-      <tr><td>9:00</td><td>オープニング</td></tr>
-      <tr><td>9:15～10:15</td><td>オンデマンド視聴</td></tr>
-      <tr><td>10:15～11:30</td><td>座談会</td></tr>
-      <tr><td>11:30～12:50</td><td>ランチタイム（会議室解放）</td></tr>
-      <tr><td>13:00</td><td>午後の部挨拶</td></tr>
-      <tr><td>13:10～15:30</td><td>ポスターセッション</td></tr>
-      <tr><td>15:40</td><td>講演</td></tr>
-      <tr><td>16:20</td><td>指導講評</td></tr>
-      <tr><td>16:40</td><td>諸連絡</td></tr>
-      <tr><td>16:50</td><td>終了予定</td></tr>
+      <tr><td>9:00～9:15</td><td>オープニング（ZOOM）</td></tr>
+      <tr><td>9:15～11:30</td><td>オンデマンド発表（YouTube）</td></tr>
+      <tr><td>10:10～11:30</td><td>オンデマンド座談会（ZOOM）</td></tr>
+      <tr><td>11:30～12:50</td><td>ランチ交流タイム（ZOOM）</td></tr>
+      <tr><td>12:55～13:00</td><td>午後の部開会（ZOOM）</td></tr>
+      <tr><td>13:00～15:20</td><td>オンラインポスター発表（ZOOM）</td></tr>
+      <tr><td>15:40～16:30</td><td>講演・指導講評（ZOOM）</td></tr>
+      <tr><td>16:30～17:00</td><td>指導講評・クロージング</td></tr>
     </table>
   </div>
   <div class="sub"><h3>各ページへのリンク</h3></div>
@@ -232,8 +237,11 @@ footer p{margin:0}
   <div class="band"><h2>オンデマンド発表</h2></div>
   <div class="sub"><h3>オンデマンド発表一覧</h3></div>
   <div class="body">
-    <!-- 【編集箇所】オンデマンド発表一覧の画像や表をここに挿入してください -->
-    <div class="slot"><b>（オンデマンド発表一覧貼る）</b><small>※ここに発表一覧の画像や表を挿入してください。</small></div>
+    <!-- 画像を差し替えるときは assets/img/ondemand-list.jpg を上書きしてください -->
+    <figure class="figure tall">
+      <a href="assets/img/ondemand-list.jpg" target="_blank" rel="noopener"><img src="assets/img/ondemand-list.jpg" width="719" height="1209" loading="lazy" alt="オンデマンド発表一覧（A-01〜A-17、B-01〜B-06、C-01〜C-06、D-01の発表番号・タイトル・発表者）"></a>
+      <figcaption>画像をクリックすると拡大して表示します。各発表の動画は下のオンデマンドA〜Cのページから視聴できます。</figcaption>
+    </figure>
   </div>
   <div class="linkrow">
     <a href="ondemand/#A">オンデマンドA</a>
@@ -246,8 +254,11 @@ footer p{margin:0}
 <section id="roundtable">
   <div class="sub"><h3>座談会タイムテーブル</h3></div>
   <div class="body">
-    <!-- 【編集箇所】座談会タイムテーブルをここに挿入してください -->
-    <div class="slot"><b>（タイムテーブル貼る）</b><small>※ここに座談会のタイムテーブルを挿入してください。</small></div>
+    <p class="center" style="margin-bottom:18px"><b>10:10〜11:30</b>　Zoomの会議室ごとに、発表者のお話をうかがいます。</p>
+    <!-- 画像を差し替えるときは assets/img/roundtable.jpg を上書きしてください -->
+    <figure class="figure">
+      <a href="assets/img/roundtable.jpg" target="_blank" rel="noopener"><img src="assets/img/roundtable.jpg" width="960" height="540" loading="lazy" alt="座談会タイムテーブル。会議室1（情報科全般）：10:10 A-04・08谷川佳隆、A-09林正隆／10:40 A-05滝藤慎介、A-10大澤凌／11:10 A-06畑中駿佑、A-15浅井雄大。会議室2（情報科全般・ネットワーク）：10:10 A-07飯田健太郎、A-11小山田進／10:40 A-12武善紀之、D-01鎌田高徳。会議室3（問題解決・プログラム）：10:10 B-03杉山大海、B-05堺和貴子／10:40 B-04井上恵太、B-06窪北耕治／11:10 C-01小原格、C-03長谷川友彦"></a>
+    </figure>
   </div>
   <div class="body" style="padding-top:0">
     <p><b>各会議室のリンク・ミーティングIDとパスコード</b></p>
@@ -262,7 +273,7 @@ footer p{margin:0}
 
 <!-- ===== ランチミーティング ===== -->
 <section id="lunch">
-  <div class="band"><h2>ランチミーティング<span class="time">11:30-12:50</span></h2></div>
+  <div class="band"><h2>ランチ交流タイム<span class="time">11:30-12:50</span></h2></div>
   <div class="body">
     <p>この時間は会議室１～４を開放します、ご自由に情報交換を行ってください。</p>
     <p><b>会議室１のみ12:50には退出をお願いします。</b></p>
@@ -271,7 +282,7 @@ footer p{margin:0}
 
 <!-- ===== 午後オープニング ===== -->
 <section id="afternoon-opening">
-  <div class="band"><h2>午後オープニング<span class="time">開始 13:00</span></h2></div>
+  <div class="band"><h2>午後オープニング<span class="time">開始 12:55</span></h2></div>
   <div class="body">
     <div class="zoom">
       <p class="lead"><a href="#">オープニングは会議室１のリンクよりお入りください</a></p>
@@ -300,8 +311,12 @@ footer p{margin:0}
   </div>
   <div class="sub"><h3>タイムテーブル</h3></div>
   <div class="body">
-    <!-- 【編集箇所】ポスター発表タイムテーブルをここに挿入してください -->
-    <div class="slot"><b>（タイムテーブル貼る）</b><small>※ここにポスターセッションのタイムテーブルを挿入してください。</small></div>
+    <p class="center" style="margin-bottom:18px"><b>13:00〜15:20</b>　3つのグループに分かれて、各会議室で発表します。</p>
+    <!-- 画像を差し替えるときは assets/img/poster-timetable.jpg を上書きしてください -->
+    <figure class="figure">
+      <a href="assets/img/poster-timetable.jpg" target="_blank" rel="noopener"><img src="assets/img/poster-timetable.jpg" width="1280" height="720" loading="lazy" alt="ポスターセッションのタイムテーブル。1st Group 13:00〜13:40：第1会議室 P-11「情報Ⅰ」カリキュラムの見直し（法政大学第二中・高等学校 佐々木健太）、第2会議室 P-12 事例「生成AIさん、発表スライドを評価してください！」（三重県立津東高等学校 池畑陽介）、第3会議室 P-13 AIエージェントを用いた体験型Web教材開発（横浜市立横浜サイエンスフロンティア高等学校 呉桂一）。2nd Group 13:50〜14:30：第1会議室 P-21 micro:bitでつなぐ情報Ⅰの学び（私立樟蔭中学校・高等学校 川浪隆之）、第2会議室 P-22 AIが提案し、教師が選ぶ（富山県立桜井高等学校 福田匡孝）、第3会議室 P-23 高校「情報Ⅰ」における学習者の理解に応じた段階的プログラミング学習の実践（城西大学附属城西中学高等学校 小川博之）。3rd Group 14:40〜15:20：第1会議室 P-31 生成AIとの対話の過程を評価する情報科の授業実践（関西創価高等学校 辻誠一）、第2会議室 P-32 文献調査の結果を踏まえて仮説を立てるアンケート実習の実践（関西創価高等学校 北村祐稀）、第3会議室 P-33 最新AIの「驚異の性能」を、情報Ⅰの学びにどう生かすか（青山学院中等部・青山学院大学 安藤昇）"></a>
+      <figcaption>画像をクリックすると拡大して表示します。</figcaption>
+    </figure>
   </div>
   <div class="sub"><h3>ポスターページへのリンクと会議室の案内</h3></div>
   <div class="body">
