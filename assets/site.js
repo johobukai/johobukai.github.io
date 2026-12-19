@@ -7,10 +7,10 @@ const SITE = {
   padlet: 'https://padlet.com/momoppu/2026-s023wafrajvmlw3zymw7',
   survey: 'https://forms.gle/toqpQNFZkEMZTE9c8',                       // アンケートのURL
   rooms: {                           // Zoom会議室（url の '#' を実際のURLに）
-    1: { name:'会議室１', id:'872 8801 0900', pass:'355337',   url:'#' },
-    2: { name:'会議室２', id:'XXX XXXX XXXX', pass:'XXXXXX',   url:'#' },
-    3: { name:'会議室３', id:'XXX XXXX XXXX', pass:'XXXXXX',   url:'#' },
-    4: { name:'会議室４', id:'XXX XXXX XXXX',  pass:'XXXXXX', url:'#' }
+    1: { name:'第1会議室', id:'872 8801 0900', pass:'355337',   url:'#' },
+    2: { name:'第2会議室', id:'XXX XXXX XXXX', pass:'XXXXXX',   url:'#' },
+    3: { name:'第3会議室', id:'XXX XXXX XXXX', pass:'XXXXXX',   url:'#' },
+    4: { name:'第4会議室', id:'XXX XXXX XXXX',  pass:'XXXXXX', url:'#' }
   }
 };
 
@@ -43,7 +43,21 @@ const SITE = {
 
   /* ---- 共通リンク・Zoom情報を流し込む ---- */
   document.querySelectorAll('[data-href]').forEach(a => { const u = SITE[a.dataset.href]; if (u) a.href = u; });
-  document.querySelectorAll('[data-room-link]').forEach(a => { const r = SITE.rooms[a.dataset.roomLink]; if (r){ a.href = r.url; if (r.url !== '#'){ a.target = '_blank'; a.rel = 'noopener'; } } });
+  document.querySelectorAll('[data-room-name]').forEach(el => { const r = SITE.rooms[el.dataset.roomName]; if (r) el.textContent = r.name; });
+  document.querySelectorAll('[data-room-link]').forEach(a => {
+    const r = SITE.rooms[a.dataset.roomLink];
+    if (!r) return;
+    // ポスターの参加リンクは未設定時に無効表示し、URL登録後は自動で有効にする。
+    if (a.hasAttribute('data-room-pending') && (!r.url || r.url === '#')){
+      a.removeAttribute('href');
+      a.textContent = a.dataset.roomPending;
+      a.setAttribute('aria-disabled','true');
+      return;
+    }
+    a.href = r.url;
+    a.removeAttribute('aria-disabled');
+    if (r.url !== '#'){ a.target = '_blank'; a.rel = 'noopener'; }
+  });
   document.querySelectorAll('[data-room-id]').forEach(el => { const r = SITE.rooms[el.dataset.roomId]; if (r) el.textContent = r.id; });
   document.querySelectorAll('[data-room-pass]').forEach(el => { const r = SITE.rooms[el.dataset.roomPass]; if (r) el.textContent = r.pass; });
   document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', () => {

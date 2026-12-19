@@ -39,6 +39,7 @@ table.prog .who{color:var(--muted);font-size:12.5px;border-top:1px dashed var(--
 .roomlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .roomlist li{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;padding:12px 14px;background:var(--accent-soft);border-radius:10px;font-size:14px}
 .roomlist .rname{font-weight:700;min-width:92px}
+.roomlist a[aria-disabled="true"]{color:var(--muted);text-decoration:none}
 .roomlist .k{color:var(--muted);font-size:12.5px;margin-right:4px}
 .roomlist code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;background:rgba(255,255,255,.75);padding:2px 7px;border-radius:5px;color:var(--muted)}
 .group{margin-top:44px}
@@ -221,11 +222,11 @@ footer{margin-top:40px;padding:18px 0 32px}
   <div class="wrap">
     <div class="rooms">
       <h2 id="zoom">Zoom会議室</h2>
-      <p class="lead">各会議室の接続情報は後日掲載します。発表者との積極的な交流をお願いします。</p>
+      <p class="lead">参加したい発表の会議室をご確認ください。発表者との積極的な交流をお願いします。</p>
       <ul class="roomlist">
-        <li id="room-1"><span class="rname">第1会議室</span><span><span class="k">ミーティングID</span><code>（後日掲載）</code></span><span><span class="k">パスコード</span><code>（後日掲載）</code></span></li>
-        <li id="room-2"><span class="rname">第2会議室</span><span><span class="k">ミーティングID</span><code>（後日掲載）</code></span><span><span class="k">パスコード</span><code>（後日掲載）</code></span></li>
-        <li id="room-3"><span class="rname">第3会議室</span><span><span class="k">ミーティングID</span><code>（後日掲載）</code></span><span><span class="k">パスコード</span><code>（後日掲載）</code></span></li>
+        <li id="room-1"><span class="rname" data-room-name="1">第1会議室</span><a data-room-link="1" data-room-pending="参加リンク準備中" target="_blank" rel="noopener" aria-disabled="true">Zoomに参加</a><span><span class="k">ミーティングID</span><code data-room-id="1">（後日掲載）</code></span><span><span class="k">パスコード</span><code data-room-pass="1">（後日掲載）</code></span></li>
+        <li id="room-2"><span class="rname" data-room-name="2">第2会議室</span><a data-room-link="2" data-room-pending="参加リンク準備中" target="_blank" rel="noopener" aria-disabled="true">Zoomに参加</a><span><span class="k">ミーティングID</span><code data-room-id="2">（後日掲載）</code></span><span><span class="k">パスコード</span><code data-room-pass="2">（後日掲載）</code></span></li>
+        <li id="room-3"><span class="rname" data-room-name="3">第3会議室</span><a data-room-link="3" data-room-pending="参加リンク準備中" target="_blank" rel="noopener" aria-disabled="true">Zoomに参加</a><span><span class="k">ミーティングID</span><code data-room-id="3">（後日掲載）</code></span><span><span class="k">パスコード</span><code data-room-pass="3">（後日掲載）</code></span></li>
       </ul>
     </div>
   </div>
@@ -319,6 +320,6 @@ footer{margin-top:40px;padding:18px 0 32px}
   <div class="wrap">令和8年度 神奈川県情報部会　情報科実践事例報告会2026　午後の部 ポスター発表</div>
 </footer>
 
-<script src="../assets/site.js?v=20261219-name1"></script>
+<script src="../assets/site.js?v=20261219-room2"></script>
 </body>
 </html>

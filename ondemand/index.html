@@ -65,7 +65,7 @@ footer .global-nav{width:100%;margin-bottom:0}
   <nav id="nav" aria-label="オンデマンド発表内の移動"></nav>
 </aside>
 <main id="main"></main>
-<script src="../assets/site.js?v=20261219-name1"></script>
+<script src="../assets/site.js?v=20261219-room2"></script>
 <script>
 /* ===================== 編集欄 ===================== */
 const year = '2026';
@@ -84,7 +84,7 @@ const pageCats = { A:['A'], B:['B'], C:['C','D'] };
 // 座談会
 const zadankai = {
   when: '2026年12月25日（金曜日）10時10分から11時30分',
-  rooms: [ ['会議室1',['A']], ['会議室2',['A','D']], ['会議室3',['B','C']] ]
+  rooms: [ ['第1会議室',['A']], ['第2会議室',['A','D']], ['第3会議室',['B','C']] ]
 };
 // 座談会のZoom会議室の情報（リンク・ID・パスコード）は ../assets/site.js から読み込みます（トップページと共通）
 // サイト全体へのリンクは assets/site.js で共通管理します。
@@ -150,7 +150,7 @@ function notice(page){
     <p><b>【視聴方法】</b><br>
       　オンデマンド発表A、B、C・Dから興味のある動画を視聴してください。視聴される方は、発表者に対する感謝、リスペクトの気持ちで「高く評価」ボタン、コメント記入、チャンネル登録のご協力をお願いします。発表者に質問したいことや、感想は、10時10分から開始する「オンデマンド発表者との座談会」でZoomの会議室内でお伝えください。<br>
       　なお、本イベント終了後は、全動画のURLを情報部会の公式ホームページに掲載しますので、ゆっくり視聴してください。</p>
-    <p class="legend">【発表テーマの分類】<br>交流タイムに向けて、発表テーマを次のカテゴリに分類しました。<br>
+    <p class="legend">【発表テーマの分類】<br>座談会に向けて、発表テーマを次のカテゴリに分類しました。<br>
       ${Object.keys(themes).map(k => `${mark(k)}印：${esc(themes[k])}`).join('<br>')}</p>
     <p><b>【オンデマンド発表者との座談会】<br>${esc(zadankai.when)}</b>　<small>${page === 'home' ? '※タイムテーブルとZoomの情報は下にあります' : '※タイムテーブルとZoomの情報は<a href="#home">オンデマンド発表 視聴・参加案内</a>をご覧ください'}</small><br>
       Zoomでカテゴリごとの会議室を作ります。<br>オンデマンド発表者との交流をお楽しみください。<br>
@@ -162,7 +162,7 @@ function roundtable(){
   const rooms = (typeof SITE !== 'undefined' && SITE.rooms) ? [1,2,3].map(n => SITE.rooms[n]).filter(Boolean) : [];
   return `<section class="notice">
     <p class="legend">【オンデマンド発表者との座談会 タイムテーブル】</p>
-    <p><a href="../assets/img/roundtable.jpg" target="_blank" rel="noopener"><img src="../assets/img/roundtable.jpg" width="960" height="540" style="max-width:100%;height:auto;border:1px solid #ddd" alt="座談会タイムテーブル。会議室1（情報科全般）：10:10 A-04・08谷川佳隆、A-09林正隆／10:40 A-05滝藤慎介、A-10大澤凌／11:10 A-06畑中駿佑、A-15浅井雄大。会議室2（情報科全般・ネットワーク）：10:10 A-07飯田健太郎、A-11小山田進／10:40 A-12武善紀之、D-01鎌田高徳。会議室3（問題解決・プログラム）：10:10 B-03杉山大海、B-05堺和貴子／10:40 B-04井上恵太、B-06窪北耕治／11:10 C-01小原格、C-03長谷川友彦"></a><br>
+    <p><a href="../assets/img/roundtable.jpg" target="_blank" rel="noopener"><img src="../assets/img/roundtable.jpg" width="960" height="540" style="max-width:100%;height:auto;border:1px solid #ddd" alt="座談会タイムテーブル。第1会議室（情報科全般）：10:10〜10:30 A-04・08谷川佳隆、A-09林正隆／10:40〜11:00 A-05滝藤慎介、A-10大澤凌／11:10〜11:30 A-06畑中駿佑、A-15浅井雄大。第2会議室（情報科全般・ネットワーク）：10:10〜10:30 A-07飯田健太郎、A-11小山田進／10:40〜11:00 A-12武善紀之、D-01鎌田高徳／11:10〜11:30 発表なし。第3会議室（問題解決・プログラム）：10:10〜10:30 B-03杉山大海、B-04井上恵太／10:40〜11:00 B-05堺和貴子、B-06窪北耕治／11:10〜11:30 C-01小原格、C-03長谷川友彦"></a><br>
       <small>※画像をクリックすると拡大して表示します</small></p>
     <p class="legend">【各会議室のリンク・ミーティングIDとパスコード】</p>
     <p>${rooms.length ? '' : '<a href="../#roundtable">全体のご案内（座談会）</a>をご覧ください。'}${rooms.map(r => `${esc(r.name)}：<a href="${esc(r.url)}"${r.url !== '#' ? ' target="_blank" rel="noopener"' : ''}>リンク</a>　ミーティングID：${esc(r.id)}　パスコード：${esc(r.pass)}`).join('<br>')}</p>
