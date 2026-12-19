@@ -59,7 +59,7 @@ footer a{color:#222;font-weight:bold;font-size:14px}
 <body>
 <aside>
   <button class="menu" aria-expanded="false" onclick="const n=document.querySelector('nav');this.setAttribute('aria-expanded',n.classList.toggle('open'))">☰ メニュー</button>
-  <h1><a href="../">情報科実践事<br>例報告会2026</a></h1>
+  <h1><a href="../"><span style="white-space:nowrap">情報科実践事例</span><br>報告会2026</a></h1>
   <nav id="nav"></nav>
 </aside>
 <main id="main"></main>
@@ -86,7 +86,7 @@ const zadankai = {
 };
 // 座談会のZoom会議室の情報（リンク・ID・パスコード）は ../assets/site.js から読み込みます（トップページと共通）
 // 外部リンク（サイト全体の構成に合わせています）
-const extLinks = [ ['全体トップへ','../'], ['ポスター発表','../poster/'] ];
+const extLinks = [ ['全体トップ','../'], ['ポスター発表','../poster/'] ];
 
 /* 発表一覧
    youtube：動画ID または URL（空欄なら「動画準備中」と表示）
@@ -147,7 +147,10 @@ function links(footer=false){
 
 function notice(page){
   return `<section class="notice">
-    <p>なお、本イベント終了後は、全動画のURLを情報部会の公式ホームページに掲載しますので、ゆっくり視聴してください。</p>
+    <p>情報科教員が日頃の授業の実践事例を10分程度のYouTube動画で発表します。</p>
+    <p><b>【視聴方法】</b><br>
+      　「オンデマンド発表特設ページ」のリンクから興味のある動画を視聴してください。視聴される方は、発表者に対する感謝、リスペクトの気持ちで「高く評価」ボタン、コメント記入、チャンネル登録のご協力をお願いします。発表者に質問したいことや、感想は、10時10分から開始する「オンデマンド発表者との座談会」でZoomの会議室内でお伝えください。<br>
+      　なお、本イベント終了後は、全動画のURLを情報部会の公式ホームページに掲載しますので、ゆっくり視聴してください。</p>
     <p class="legend">【発表テーマの分類】<br>交流タイムに向けて、発表テーマを次のカテゴリに分類しました。<br>
       ${Object.keys(themes).map(k => `${mark(k)}印：${esc(themes[k])}`).join('<br>')}</p>
     <p><b>【発表者との座談会】<br>${esc(zadankai.when)}</b>　<small>${page === 'home' ? '※タイムテーブルとZoomの情報は下にあります' : '※タイムテーブルとZoomの情報は<a href="#home">オンデマンドトップ</a>をご覧ください'}</small><br>
@@ -189,7 +192,7 @@ function renderTalks(page, q=''){
     const id = videoId(t.youtube);
     return `<article class="entry" id="${esc(t.no)}"><div class="video">${videoBox(t)}</div>
       <div><h3>${mark(catOf(t))}${esc(t.no)}　${esc(t.title)}</h3><p>${esc(t.school)}　${esc(t.name)}</p>
-      ${id ? `<p><a class="yt" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">YouTubeで開く（概要欄に資料があります）</a></p>` : ''}</div></article>`;
+      ${id ? `<p><a class="yt" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">YouTubeで開く</a></p>` : ''}</div></article>`;
   }).join('') : '<p class="empty muted">該当する発表はありません。</p>';
 }
 
@@ -210,7 +213,7 @@ function render(){
   document.querySelector('#nav').innerHTML = links();
   document.querySelector(`#nav [data-page="${page}"]`).classList.add('active');
   const cats = pageCats[page] || [];
-  const sub = cats.map(k => (cats.length > 1 ? mark(k) : '') + esc(themes[k])).join('　');
+  const sub = cats.map(k => mark(k) + esc(themes[k])).join('　');
   const title = page === 'home' ? 'オンデマンド発表' : `午前の部　オンデマンド発表 ${page}会場`;
   document.querySelector('#main').innerHTML = `<header><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</header>${
     page === 'home'
