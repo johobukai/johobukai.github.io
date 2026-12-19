@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=20261219">
 </head>
 <body data-page="home" data-root="">
 
@@ -17,15 +17,15 @@
 <!-- ヒーロー -->
 <section id="top" class="hero">
   <!-- 背景の幾何学模様（色は assets/style.css の --hero-* で変えられます） -->
-  <svg class="facets" viewBox="0 0 680 340" preserveAspectRatio="none" aria-hidden="true">
-    <polygon class="f-d1" points="0,0 110,0 170,170 30,340 0,340"/>
-    <polygon class="f-d2" points="0,90 75,200 0,340"/>
-    <polygon class="f-l1" points="110,0 300,0 170,170"/>
-    <polygon class="f-l2" points="170,170 30,340 230,340"/>
-    <polygon class="f-d1" points="520,0 680,0 680,120 600,250"/>
-    <polygon class="f-d2" points="600,250 680,120 680,340 500,340"/>
-    <polygon class="f-l1" points="420,0 520,0 600,250 500,340 470,340"/>
-    <polygon class="f-l2" points="260,340 360,190 470,340" fill-opacity=".7"/>
+  <svg class="facets" viewBox="0 0 680 340" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
+    <polygon class="f-d1" fill="#aad1e6" points="0,0 110,0 170,170 30,340 0,340"/>
+    <polygon class="f-d2" fill="#a3c8dc" points="0,90 75,200 0,340"/>
+    <polygon class="f-l1" fill="#c8e6f8" points="110,0 300,0 170,170"/>
+    <polygon class="f-l2" fill="#cfeaf8" points="170,170 30,340 230,340"/>
+    <polygon class="f-d1" fill="#aad1e6" points="520,0 680,0 680,120 600,250"/>
+    <polygon class="f-d2" fill="#a3c8dc" points="600,250 680,120 680,340 500,340"/>
+    <polygon class="f-l1" fill="#c8e6f8" points="420,0 520,0 600,250 500,340 470,340"/>
+    <polygon class="f-l2" fill="#cfeaf8" points="260,340 360,190 470,340" fill-opacity=".7"/>
   </svg>
   <div class="hero-in">
     <p class="org">神奈川県高等学校教科研究会情報部会主催</p>
@@ -53,7 +53,7 @@
       <tr><td>11:30～12:50</td><td><a href="#lunch">ランチ交流タイム（ZOOM）</a></td></tr>
       <tr><td>12:55～13:00</td><td><a href="#afternoon-opening">午後の部開会（ZOOM）</a></td></tr>
       <tr><td>13:00～15:20</td><td><a href="#poster">オンラインポスター発表（ZOOM）</a></td></tr>
-      <tr><td>15:40～16:30</td><td><a href="#lecture">講演・指導講評（ZOOM）</a></td></tr>
+      <tr><td>15:40～16:30</td><td><a href="#lecture">対談・指導講評（ZOOM）</a></td></tr>
       <tr><td>16:30～17:00</td><td><a href="#lecture">指導講評・クロージング</a></td></tr>
     </table>
     <p class="tt-note">項目を押すと、その案内（Zoomのリンクなど）へ移動します。</p>
@@ -77,7 +77,7 @@
     <p><b>〇オープニングトーク</b></p>
     <table class="tt" style="margin:0">
       <tr><td>9:00</td><td>オープニング（神奈川県情報部会　柴田 功　部会長）</td></tr>
-      <tr><td>9:10</td><td>オンデマンド動画発表の説明（神奈川県立相模原城山高等学校　浅井雄大）</td></tr>
+      <tr><td>9:10</td><td>オンデマンド動画発表の説明（フェリス女学院中学校・高等学校　堺和貴子）</td></tr>
     </table>
   </div>
 </section>
@@ -134,7 +134,7 @@
       <p>ミーティング ID：<code data-room-id="1"></code></p>
       <p>パスコード：<code data-room-pass="1"></code></p>
     </div>
-    <p>ポスター発表の説明（フェリス女学院中学校・高等学校　堺 和貴子）</p>
+    <p>ポスター発表の説明（神奈川県立横浜国際高等学校　鎌田高徳）</p>
   </div>
 </section>
 
@@ -170,10 +170,10 @@
 
 <!-- ===== 指導・講評 ===== -->
 <section id="lecture">
-  <div class="band"><h2>講演・指導講評<span class="time">15:40～17:00</span></h2></div>
+  <div class="band"><h2>対談・指導講評<span class="time">15:40～17:00</span></h2></div>
   <div class="body">
     <div class="zoom">
-      <p class="lead"><a data-room-link="1" href="#">講演・指導講評は会議室１で行います</a></p>
+      <p class="lead"><a data-room-link="1" href="#">対談・指導講評は会議室１で行います</a></p>
       <p>ミーティング ID：<code data-room-id="1"></code></p>
       <p>パスコード：<code data-room-pass="1"></code></p>
     </div>
@@ -201,6 +201,6 @@
   <p>情報科実践事例報告会2026（2026年12月25日）</p>
 </footer>
 
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=20261219"></script>
 </body>
 </html>
