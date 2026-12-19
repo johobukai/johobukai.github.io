@@ -11,6 +11,10 @@
   --text:#212121;
   --muted:#5f6368;
   --mint:#bfe9e1;
+  /* トップの冒頭（明るい空色） */
+  --hero-bg:#b5def5;
+  --hero-ink:#13293d;
+  --hero-d1:#aad1e6; --hero-d2:#a3c8dc; --hero-l1:#c8e6f8; --hero-l2:#cfeaf8;
   --blue:#4879c4; --green:#15965c; --yellow:#e5b600; --star:#dc253d;
   --bar-h:56px;
 }
@@ -45,14 +49,15 @@ img{max-width:100%}
 .topbar nav a.ext{padding:5px 12px;margin-left:8px}
 
 /* ---------- ヒーロー（トップページ） ---------- */
-.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#d3f1eb 0%,var(--mint) 55%,#c7ece6 100%);text-align:center;padding:96px 20px 110px}
-.hero svg.balloons{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero{position:relative;overflow:hidden;background:var(--hero-bg);text-align:center;padding:96px 20px 110px}
+.hero svg.facets{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .f-d1{fill:var(--hero-d1)}.hero .f-d2{fill:var(--hero-d2)}.hero .f-l1{fill:var(--hero-l1)}.hero .f-l2{fill:var(--hero-l2)}
 .hero-in{position:relative}
-.hero .org{font-size:clamp(16px,2.6vw,26px);font-weight:900;color:var(--ink);margin:0 0 18px}
-.hero h1{font-size:clamp(44px,9vw,96px);font-weight:900;line-height:1.18;color:var(--ink);margin:0;letter-spacing:.02em}
+.hero .org{font-size:clamp(16px,2.6vw,26px);font-weight:900;color:var(--hero-ink);margin:0 0 18px}
+.hero h1{font-size:clamp(44px,9vw,96px);font-weight:900;line-height:1.18;color:var(--hero-ink);margin:0;letter-spacing:.02em}
 .hero .rule{width:min(560px,80%);height:9px;background:var(--red-line);margin:22px auto 26px}
-.hero .date{font-size:clamp(24px,4vw,38px);font-weight:900;color:var(--ink);margin:0}
-.hero .meta{font-size:clamp(15px,2vw,19px);font-weight:700;color:var(--ink);margin:10px 0 0}
+.hero .date{font-size:clamp(24px,4vw,38px);font-weight:900;color:var(--hero-ink);margin:0}
+.hero .meta{font-size:clamp(15px,2vw,19px);font-weight:700;color:var(--hero-ink);margin:10px 0 0}
 
 /* キャッチコピー */
 .catch{text-align:center;padding:64px 20px 56px}
@@ -196,16 +201,6 @@ footer p{margin:0}
   
 
   .hero{padding:64px 16px 76px}
-  .hero svg.balloons{display:none}
-  .hero{background:
-    radial-gradient(14px 16px at 6% 18%, rgba(255,255,255,.85) 90%, transparent 100%),
-    radial-gradient(40px 48px at 9% 22%, #f7b6c0 96%, transparent 100%),
-    radial-gradient(10px 12px at 89% 10%, rgba(255,255,255,.85) 90%, transparent 100%),
-    radial-gradient(32px 38px at 92% 13%, #c9b8f3 96%, transparent 100%),
-    radial-gradient(12px 14px at 91% 76%, rgba(255,255,255,.85) 90%, transparent 100%),
-    radial-gradient(36px 43px at 94% 80%, #f6d98a 96%, transparent 100%),
-    radial-gradient(28px 34px at 6% 88%, #9fdfd3 96%, transparent 100%),
-    linear-gradient(160deg,#d3f1eb 0%,var(--mint) 55%,#c7ece6 100%)}
   .cols{grid-template-columns:1fr}
   .tt{font-size:15px}.tt td{padding:5px 8px}
   .linkrow{gap:14px 28px}
