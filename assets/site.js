@@ -5,7 +5,7 @@
 const SITE = {
   title: '情報科実践事例報告会2026',
   padlet: 'https://padlet.com/momoppu/2026-s023wafrajvmlw3zymw7',
-  survey: '#',                       // アンケートのURL
+  survey: 'https://forms.gle/toqpQNFZkEMZTE9c8',                       // アンケートのURL
   rooms: {                           // Zoom会議室（url の '#' を実際のURLに）
     1: { name:'会議室１', id:'872 8801 0900', pass:'355337',   url:'#' },
     2: { name:'会議室２', id:'XXX XXXX XXXX', pass:'XXXXXX',   url:'#' },
