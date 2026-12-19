@@ -3,21 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>オンデマンド発表｜情報科実践事例報告会2026</title>
+<title>オンデマンド発表 視聴・参加案内｜情報科実践事例報告会2026</title>
+<link rel="stylesheet" href="../assets/navigation.css?v=20261219-name1">
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#292929;font-family:Arial,'Noto Sans JP',Meiryo,sans-serif;background:white}
-aside{position:fixed;inset:0 auto 0 0;width:220px;background:#f5f5f5;padding:44px 30px;overflow:auto}
-aside h1{font-size:23px;line-height:1.3;color:#d85c5c;font-weight:500;margin:0 0 55px}
-aside h1 a{color:inherit;text-decoration:none}
-nav a{display:table;color:#444;text-decoration:none;font-size:15px;margin:0 0 20px;padding:3px 6px}
-nav a.active{background:#222;color:white;font-weight:bold}
-nav hr{border:0;border-top:1px solid #ddd;margin:28px 0 24px}
-nav .ext{font-size:14px;color:#666}
+aside{position:fixed;inset:var(--bar-h,56px) auto 0 0;width:220px;background:#f5f5f5;padding:24px 18px;overflow:auto}
+aside .local-label{font-size:18px;line-height:1.4;color:#d85c5c;font-weight:700;margin:0 0 24px}
+aside nav a{display:block;color:#444;text-decoration:none;font-size:15px;line-height:1.5;margin:0 0 16px;padding:5px 6px}
+aside nav a.active{background:#222;color:white;font-weight:bold}
 main{margin-left:220px;padding:0 5% 40px;max-width:1600px}
-header{padding:44px 0 24px;border-bottom:1px solid #ddd}
-h2{font-size:29px;font-weight:500;margin:0 0 12px}
-header p{font-size:19px;margin:0;line-height:1.6}
+main > header{padding:44px 0 24px;border-bottom:1px solid #ddd}
+main > header h1{font-size:29px;font-weight:500;margin:0 0 12px}
+main > header p{font-size:19px;margin:0;line-height:1.6}
 .notice{padding:24px 0;font-size:16px;line-height:1.65}
 .notice p{margin:0 0 18px}
 .legend{font-weight:bold}
@@ -40,35 +38,39 @@ header p{font-size:19px;margin:0;line-height:1.6}
 .search input{font:inherit;border:1px solid #ccc;padding:10px;width:min(100%,350px);border-radius:4px}
 .count{color:#666;font-size:14px;margin:0}
 footer{display:flex;flex-wrap:wrap;justify-content:space-around;gap:16px;border-top:1px solid #ddd;padding:30px 0}
-footer a{color:#222;font-weight:bold;font-size:14px}
+footer .local-footer{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%}
+footer .local-footer a{color:#222;font-weight:bold;font-size:14px}
+footer .local-footer a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+footer .global-nav{width:100%;margin-bottom:0}
 .muted{color:#666;font-size:14px}
 .empty{padding:35px 0}
 .home-links a{font-size:18px;line-height:2}
 .menu{display:none}
 @media(max-width:760px){
   aside{position:static;width:100%;padding:18px}
-  aside h1{margin:0;font-size:20px}
+  aside .local-label{margin:0;font-size:18px}
   .menu{display:block;float:right;background:white;border:1px solid #aaa;padding:8px}
-  nav{display:none;margin-top:20px}nav.open{display:block}
+  aside nav{display:none;margin-top:20px}aside nav.open{display:block}
   main{margin:0;padding:0 20px 30px}
   .entry{grid-template-columns:1fr;gap:15px;margin-bottom:35px}
-  header{padding-top:25px}h2{font-size:24px}
+  main > header{padding-top:25px}main > header h1{font-size:24px}
 }
 </style>
 </head>
-<body>
+<body data-page="ondemand" data-root="../">
+<header id="topbar" class="topbar"></header>
 <aside>
-  <button class="menu" aria-expanded="false" onclick="const n=document.querySelector('nav');this.setAttribute('aria-expanded',n.classList.toggle('open'))">☰ メニュー</button>
-  <h1><a href="../"><span style="white-space:nowrap">情報科実践事例</span><br>報告会2026</a></h1>
-  <nav id="nav"></nav>
+  <button class="menu" aria-expanded="false" onclick="const n=document.querySelector('#nav');this.setAttribute('aria-expanded',n.classList.toggle('open'))">☰ メニュー</button>
+  <p class="local-label">オンデマンド発表</p>
+  <nav id="nav" aria-label="オンデマンド発表内の移動"></nav>
 </aside>
 <main id="main"></main>
-<script src="../assets/site.js"></script>
+<script src="../assets/site.js?v=20261219-name1"></script>
 <script>
 /* ===================== 編集欄 ===================== */
 const year = '2026';
-// ページ（DはC会場にまとめて表示）
-const pages = { home:'オンデマンドトップ', A:'オンデマンドA', B:'オンデマンドB', C:'オンデマンドC' };
+// ページ（C・Dは既存の #C にまとめて表示）
+const pages = { home:'オンデマンド発表 視聴・参加案内', A:'オンデマンド発表A', B:'オンデマンド発表B', C:'オンデマンド発表C・D' };
 // 発表テーマ（番号の先頭の英字ごと）
 const themes = {
   A:'情報科全般・授業作り・教育のICT化',
@@ -85,8 +87,7 @@ const zadankai = {
   rooms: [ ['会議室1',['A']], ['会議室2',['A','D']], ['会議室3',['B','C']] ]
 };
 // 座談会のZoom会議室の情報（リンク・ID・パスコード）は ../assets/site.js から読み込みます（トップページと共通）
-// 外部リンク（サイト全体の構成に合わせています）
-const extLinks = [ ['全体トップ','../'], ['ポスター発表','../poster/'] ];
+// サイト全体へのリンクは assets/site.js で共通管理します。
 
 /* 発表一覧
    youtube：動画ID または URL（空欄なら「動画準備中」と表示）
@@ -139,21 +140,19 @@ function videoId(s){
 const catOf = t => t.no.charAt(0);
 const mark = k => marks[k] ? `<span class="${marks[k][1]}">${marks[k][0]}</span>` : '';
 
-function links(footer=false){
-  const own = Object.entries(pages).map(([k,v]) => `<a href="#${k}" data-page="${k}">${v}</a>`).join('');
-  const ext = extLinks.map(([v,h]) => `<a class="ext" href="${h}">${v}</a>`).join('');
-  return footer ? own + ext : own + '<hr>' + ext;
+function links(page){
+  return Object.entries(pages).map(([k,v]) => `<a href="#${k}" data-page="${k}"${k===page?' class="active" aria-current="page"':''}>${esc(v)}</a>`).join('');
 }
 
 function notice(page){
   return `<section class="notice">
     <p>情報科教員が日頃の授業の実践事例を10分程度のYouTube動画で発表します。</p>
     <p><b>【視聴方法】</b><br>
-      　「オンデマンド発表特設ページ」のリンクから興味のある動画を視聴してください。視聴される方は、発表者に対する感謝、リスペクトの気持ちで「高く評価」ボタン、コメント記入、チャンネル登録のご協力をお願いします。発表者に質問したいことや、感想は、10時10分から開始する「オンデマンド発表者との座談会」でZoomの会議室内でお伝えください。<br>
+      　オンデマンド発表A、B、C・Dから興味のある動画を視聴してください。視聴される方は、発表者に対する感謝、リスペクトの気持ちで「高く評価」ボタン、コメント記入、チャンネル登録のご協力をお願いします。発表者に質問したいことや、感想は、10時10分から開始する「オンデマンド発表者との座談会」でZoomの会議室内でお伝えください。<br>
       　なお、本イベント終了後は、全動画のURLを情報部会の公式ホームページに掲載しますので、ゆっくり視聴してください。</p>
     <p class="legend">【発表テーマの分類】<br>交流タイムに向けて、発表テーマを次のカテゴリに分類しました。<br>
       ${Object.keys(themes).map(k => `${mark(k)}印：${esc(themes[k])}`).join('<br>')}</p>
-    <p><b>【発表者との座談会】<br>${esc(zadankai.when)}</b>　<small>${page === 'home' ? '※タイムテーブルとZoomの情報は下にあります' : '※タイムテーブルとZoomの情報は<a href="#home">オンデマンドトップ</a>をご覧ください'}</small><br>
+    <p><b>【オンデマンド発表者との座談会】<br>${esc(zadankai.when)}</b>　<small>${page === 'home' ? '※タイムテーブルとZoomの情報は下にあります' : '※タイムテーブルとZoomの情報は<a href="#home">オンデマンド発表 視聴・参加案内</a>をご覧ください'}</small><br>
       Zoomでカテゴリごとの会議室を作ります。<br>オンデマンド発表者との交流をお楽しみください。<br>
       ${zadankai.rooms.map(([r, ks]) => `${esc(r)} ${ks.map(k => mark(k) + esc(themes[k])).join('　')}`).join('<br>')}</p>
   </section>`;
@@ -162,11 +161,11 @@ function notice(page){
 function roundtable(){
   const rooms = (typeof SITE !== 'undefined' && SITE.rooms) ? [1,2,3].map(n => SITE.rooms[n]).filter(Boolean) : [];
   return `<section class="notice">
-    <p class="legend">【座談会タイムテーブル】</p>
+    <p class="legend">【オンデマンド発表者との座談会 タイムテーブル】</p>
     <p><a href="../assets/img/roundtable.jpg" target="_blank" rel="noopener"><img src="../assets/img/roundtable.jpg" width="960" height="540" style="max-width:100%;height:auto;border:1px solid #ddd" alt="座談会タイムテーブル。会議室1（情報科全般）：10:10 A-04・08谷川佳隆、A-09林正隆／10:40 A-05滝藤慎介、A-10大澤凌／11:10 A-06畑中駿佑、A-15浅井雄大。会議室2（情報科全般・ネットワーク）：10:10 A-07飯田健太郎、A-11小山田進／10:40 A-12武善紀之、D-01鎌田高徳。会議室3（問題解決・プログラム）：10:10 B-03杉山大海、B-05堺和貴子／10:40 B-04井上恵太、B-06窪北耕治／11:10 C-01小原格、C-03長谷川友彦"></a><br>
       <small>※画像をクリックすると拡大して表示します</small></p>
     <p class="legend">【各会議室のリンク・ミーティングIDとパスコード】</p>
-    <p>${rooms.length ? '' : '<a href="../#roundtable">全体トップの案内</a>をご覧ください。'}${rooms.map(r => `${esc(r.name)}：<a href="${esc(r.url)}"${r.url !== '#' ? ' target="_blank" rel="noopener"' : ''}>リンク</a>　ミーティングID：${esc(r.id)}　パスコード：${esc(r.pass)}`).join('<br>')}</p>
+    <p>${rooms.length ? '' : '<a href="../#roundtable">全体のご案内（座談会）</a>をご覧ください。'}${rooms.map(r => `${esc(r.name)}：<a href="${esc(r.url)}"${r.url !== '#' ? ' target="_blank" rel="noopener"' : ''}>リンク</a>　ミーティングID：${esc(r.id)}　パスコード：${esc(r.pass)}`).join('<br>')}</p>
   </section>`;
 }
 
@@ -210,16 +209,17 @@ document.addEventListener('click', e => {
 function render(){
   let page = location.hash.slice(1);
   if (!Object.hasOwn(pages, page)) page = 'home';
-  document.querySelector('#nav').innerHTML = links();
-  document.querySelector(`#nav [data-page="${page}"]`).classList.add('active');
+  document.querySelector('#nav').innerHTML = links(page);
   const cats = pageCats[page] || [];
   const sub = cats.map(k => mark(k) + esc(themes[k])).join('　');
-  const title = page === 'home' ? 'オンデマンド発表' : `午前の部　オンデマンド発表 ${page}会場`;
-  document.querySelector('#main').innerHTML = `<header><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</header>${
+  const title = pages[page];
+  document.title = `${title}｜情報科実践事例報告会2026`;
+  document.querySelector('#main').innerHTML = `<header><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</header>${
     page === 'home'
       ? `${notice(page)}${roundtable()}<section class="home-links">${Object.keys(pageCats).map(p => `<p><a href="#${p}">${esc(pages[p])}</a>：${pageCats[p].map(k => mark(k) + esc(themes[k])).join('　')}（${talks.filter(t => pageCats[p].includes(catOf(t))).length}件）</p>`).join('')}</section>`
       : `${notice(page)}<div class="search"><input type="search" aria-label="発表検索" placeholder="発表タイトル・学校名・発表者で検索"></div><section id="talks"></section>`
-  }<footer>${links(true)}</footer>`;
+  }<footer><nav class="local-footer" aria-label="オンデマンド発表内の移動（フッター）">${links(page)}</nav><nav class="global-nav global-nav-footer" aria-label="報告会の共通ナビゲーション（フッター）" data-global-nav></nav></footer>`;
+  window.renderSiteNavigation?.();
   if (page !== 'home'){
     renderTalks(page);
     document.querySelector('.search input').addEventListener('input', e => renderTalks(page, e.target.value));

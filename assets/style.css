@@ -31,23 +31,6 @@ img{max-width:100%}
 /* カテゴリの印 */
 .m-A{color:var(--blue)}.m-B{color:var(--green)}.m-C{color:var(--yellow)}.m-D{color:var(--star)}
 
-/* ---------- 上部バー（全ページ共通・site.jsが中身を入れる） ---------- */
-.topbar{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.topbar-in{display:flex;align-items:center;gap:20px;min-height:var(--bar-h);padding:0 16px;max-width:1320px;margin:0 auto}
-.topbar .toprow{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.topbar .site{font-weight:700;font-size:17px;color:#3c4043;text-decoration:none;white-space:nowrap}
-.topbar .ext{color:var(--red);font-weight:700;text-decoration:none;white-space:nowrap;border:1px solid var(--red);border-radius:4px;padding:5px 12px}
-.topbar .ext:hover{background:var(--red);color:#fff}
-.topbar .ext span[aria-hidden]{margin-left:3px;font-size:12px}
-.topbar .ext-m{display:none}
-.topbar nav{display:flex;align-items:center;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-.topbar nav::-webkit-scrollbar{display:none}
-.topbar nav a{position:relative;font-size:15px;font-weight:700;color:var(--muted);text-decoration:none;padding:16px 14px;white-space:nowrap}
-.topbar nav a:hover{color:var(--ink)}
-.topbar nav a[aria-current="page"]{color:var(--ink)}
-.topbar nav a[aria-current="page"]::after{content:"";position:absolute;left:14px;right:14px;bottom:8px;height:3px;border-radius:2px;background:var(--red)}
-.topbar nav a.ext{padding:5px 12px;margin-left:8px}
-
 /* ---------- ヒーロー（トップページ） ---------- */
 .hero{position:relative;overflow:hidden;background:var(--hero-bg);text-align:center;padding:96px 20px 110px}
 .hero svg.facets{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -190,14 +173,6 @@ footer p{margin:0}
 /* ---------- スマホ ---------- */
 @media(max-width:760px){
   :root{--bar-h:96px}
-  .topbar-in{flex-direction:column;align-items:stretch;gap:0;padding:0}
-  .topbar .toprow{padding:8px 12px 0 16px}
-  .topbar .site{font-size:15px;overflow:hidden;text-overflow:ellipsis}
-  .topbar .ext-m{display:inline-block;font-size:13px;padding:3px 9px}
-  .topbar nav a.ext-d{display:none}
-  .topbar nav{margin:0;padding:0 8px}
-  .topbar nav a{padding:10px 10px 14px;font-size:14px}
-  .topbar nav a[aria-current="page"]::after{left:10px;right:10px;bottom:6px}
   
 
   .hero{padding:64px 16px 76px}

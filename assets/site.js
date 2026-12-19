@@ -20,14 +20,25 @@ const SITE = {
   const page = body.dataset.page || 'home';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-  /* ---- 上部バー ---- */
+  /* ---- 共通ナビゲーション（3ページのヘッダー・フッター） ---- */
+  const items = [['home','全体のご案内',root || './'], ['ondemand','オンデマンド発表',root+'ondemand/'], ['poster','ポスター発表',root+'poster/']];
+  const navLinks = () => items.map(([k,label,href]) =>
+    `<a href="${href}"${k===page?' aria-current="page"':''}>${label}</a>`).join('') +
+    `<a class="ext" href="${esc(SITE.padlet)}" target="_blank" rel="noopener" aria-label="交流（Padlet・別タブ）">交流（Padlet）<span aria-hidden="true">↗</span></a>`;
+  window.renderSiteNavigation = function(){
+    document.querySelectorAll('[data-global-nav]').forEach(nav => { nav.innerHTML = navLinks(); });
+  };
   const bar = document.getElementById('topbar');
   if (bar){
-    const items = [['home','当日のご案内',root || './'], ['ondemand','オンデマンド発表',root+'ondemand/'], ['poster','ポスター発表',root+'poster/']];
-    const ext = cls => `<a class="ext ${cls}" href="${esc(SITE.padlet)}" target="_blank" rel="noopener">コミュニケーション<span aria-hidden="true">↗</span><span class="sr">（Padletが新しいタブで開きます）</span></a>`;
-    bar.innerHTML = `<div class="topbar-in"><div class="toprow"><a class="site" href="${root || './'}">${esc(SITE.title)}</a>${ext('ext-m')}</div><nav aria-label="サイト内のページ">${
-      items.map(([k,label,href]) => `<a href="${href}"${k===page?' aria-current="page"':''}>${label}</a>`).join('')
-    }${ext('ext-d')}</nav></div>`;
+    bar.innerHTML = `<div class="topbar-in"><a class="site" href="${root || './'}">${esc(SITE.title)}</a><nav class="global-nav" aria-label="報告会の共通ナビゲーション" data-global-nav></nav></div>`;
+  }
+  window.renderSiteNavigation();
+  // 共通バーの高さを実測し、モバイルの折り返しにもアンカー位置を追従させる。
+  if (bar){
+    const syncBarHeight = () => document.documentElement.style.setProperty('--bar-h', Math.ceil(bar.getBoundingClientRect().height) + 'px');
+    syncBarHeight();
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(syncBarHeight).observe(bar);
+    else window.addEventListener('resize', syncBarHeight);
   }
 
   /* ---- 共通リンク・Zoom情報を流し込む ---- */
