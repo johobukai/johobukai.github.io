@@ -3,75 +3,177 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>オンデマンド発表 視聴・参加案内｜情報科実践事例報告会2026</title>
+<title>オンデマンド発表｜情報科実践事例報告会2026</title>
 <link rel="stylesheet" href="../assets/navigation.css?v=20261219-name1">
 <style>
+:root{--red:#d2413e;--ink:#22272d;--muted:#5b616a;--line:#e0e4e8;--bg:#f7f8fa;--link:#1757a5;--local-h:50px}
 *{box-sizing:border-box}
-body{margin:0;color:#292929;font-family:Arial,'Noto Sans JP',Meiryo,sans-serif;background:white}
-aside{position:fixed;inset:var(--bar-h,56px) auto 0 0;width:220px;background:#f5f5f5;padding:24px 18px;overflow:auto}
-aside .local-label{font-size:18px;line-height:1.4;color:#d85c5c;font-weight:700;margin:0 0 24px}
-aside nav a{display:block;color:#444;text-decoration:none;font-size:15px;line-height:1.5;margin:0 0 16px;padding:5px 6px}
-aside nav a.active{background:#222;color:white;font-weight:bold}
-main{margin-left:220px;padding:0 5% 40px;max-width:1600px}
-main > header{padding:44px 0 24px;border-bottom:1px solid #ddd}
-main > header h1{font-size:29px;font-weight:500;margin:0 0 12px}
-main > header p{font-size:19px;margin:0;line-height:1.6}
-.notice{padding:24px 0;font-size:16px;line-height:1.65}
-.notice p{margin:0 0 18px}
-.legend{font-weight:bold}
-.blue{color:#4879c4}.green{color:#15965c}.yellow{color:#e5b600}.red{color:#dc253d}
-.entry{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:25px 0 55px;align-items:start}
-.video{aspect-ratio:16/9;background:#151515;display:grid;place-content:center;text-align:center;color:#eee;gap:12px;padding:12px;overflow:hidden}
-.video:has(iframe),.video:has(.thumb){display:block;padding:0}
-.video iframe{width:100%;height:100%;border:0;display:block}
-.thumb{all:unset;cursor:pointer;display:block;width:100%;height:100%;position:relative}
-.thumb:focus-visible{outline:3px solid #4879c4;outline-offset:2px}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.play{background:#ff0033;border-radius:12px;width:62px;height:43px;display:grid;place-items:center;margin:auto;font-size:23px;color:white}
-.thumb .play{position:absolute;inset:0;margin:auto;box-shadow:0 2px 10px rgba(0,0,0,.4);transition:transform .15s}
-.thumb:hover .play{transform:scale(1.1)}
-.video .soon{background:#555}
-.entry h3{font-size:22px;font-weight:400;line-height:1.6;margin:0 0 18px}
-.entry p{font-size:16px;line-height:1.6;margin:0 0 10px}
-.entry .yt{font-size:14px;color:#4879c4}
-.search{display:flex;justify-content:flex-end;padding:15px 0}
-.search input{font:inherit;border:1px solid #ccc;padding:10px;width:min(100%,350px);border-radius:4px}
-.count{color:#666;font-size:14px;margin:0}
-footer{display:flex;flex-wrap:wrap;justify-content:space-around;gap:16px;border-top:1px solid #ddd;padding:30px 0}
-footer .local-footer{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%}
-footer .local-footer a{color:#222;font-weight:bold;font-size:14px}
-footer .local-footer a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-footer .global-nav{width:100%;margin-bottom:0}
-.muted{color:#666;font-size:14px}
-.empty{padding:35px 0}
-.home-links a{font-size:18px;line-height:2}
-.menu{display:none}
-@media(max-width:760px){
-  aside{position:static;width:100%;padding:18px}
-  aside .local-label{margin:0;font-size:18px}
-  .menu{display:block;float:right;background:white;border:1px solid #aaa;padding:8px}
-  aside nav{display:none;margin-top:20px}aside nav.open{display:block}
-  main{margin:0;padding:0 20px 30px}
-  .entry{grid-template-columns:1fr;gap:15px;margin-bottom:35px}
-  main > header{padding-top:25px}main > header h1{font-size:24px}
+html{scroll-padding-top:calc(var(--bar-h,56px) + var(--local-h,50px) + 14px)}
+body{margin:0;color:var(--ink);background:var(--bg);font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;line-height:1.65}
+a{color:var(--link);text-underline-offset:3px}
+button,input{font:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #1757a5;outline-offset:3px}
+[hidden]{display:none!important}
+main{width:min(1160px,100%);margin:auto;padding:0 28px 36px}
+.local-nav{position:sticky;top:var(--bar-h,56px);z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.local-links{display:flex;gap:5px;align-items:center;width:min(1160px,100%);margin:auto;padding:6px 24px;overflow-x:auto;white-space:nowrap}
+.local-links a{padding:8px 13px;border-radius:5px;text-decoration:none;min-height:40px;font-weight:700;font-size:14px;color:var(--ink);display:inline-flex;align-items:center;gap:3px}
+.local-links a:hover{background:#f1f2f4;color:var(--link)}
+.local-links a[aria-current="location"]{background:#fbeceb;color:#a72926}
+.hero{padding:28px 0 14px}
+.hero h1{font-size:clamp(26px,3.9vw,39px);margin:0 0 5px;line-height:1.35}
+.event-time{font-size:15px;color:var(--muted);font-weight:700;margin:0}
+.purpose-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.purpose-links a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:9px 14px;border:1px solid var(--red);border-radius:7px;color:#a72b28;background:white;font-size:16px;font-weight:800;text-decoration:none}
+.purpose-links a.primary{color:white;background:#b63230;border-color:#b63230}
+.purpose-links a:hover{background:#fceceb}
+.purpose-links a.primary:hover{background:#922b29}
+.category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 18px}
+.category-grid a{display:flex;flex-direction:column;gap:6px;min-width:0;border:1px solid var(--line);border-radius:9px;background:white;padding:15px 16px;text-decoration:none;color:var(--ink)}
+.category-grid a:hover{border-color:var(--link);box-shadow:0 2px 6px #0001}
+.cat-name{font-size:16px;font-weight:800}
+.cat-theme{font-size:13px;line-height:1.45;min-height:2.9em}
+.cat-count{font-size:13px;color:var(--link);font-weight:700;margin-top:auto}
+.mark{display:inline-block;margin-right:5px;font-size:1em}
+.blue{color:#3066a8}.green{color:#147844}.yellow{color:#8a6a00}.red{color:#b52b38}
+.guide{margin:0 0 24px;background:#fff8f7;border:1px solid #efdad7;border-left:4px solid var(--red);border-radius:8px;padding:15px 20px;font-size:15px;line-height:1.8}
+.guide h2{font-size:17px;line-height:1.4;color:#9e2c2a;margin:0 0 6px}
+.guide p{margin:5px 0 0}
+.guide strong{font-weight:800}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;margin:0 0 28px}
+h2{font-size:clamp(20px,3vw,25px);line-height:1.4;margin:0 0 12px}
+h3{line-height:1.5}
+.section-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
+.section-head h2{margin-bottom:6px}
+.section-head .muted{margin:0 0 10px}
+.muted{color:var(--muted);font-size:13px}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin-top:12px;background:white}
+.schedule{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;table-layout:fixed}
+.schedule th,.schedule td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;padding:12px 14px;vertical-align:top}
+.schedule tr:last-child td,.schedule tr:last-child th{border-bottom:0}
+.schedule th:last-child,.schedule td:last-child{border-right:0}
+.schedule thead th{background:#eef1f4;font-size:15px;font-weight:800}
+.schedule th:first-child{width:132px;background:#f3f5f7;text-align:center;white-space:nowrap}
+.schedule tbody th{font-size:14px;font-weight:700}
+.schedule th .room-theme{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:2px}
+.schedule td .slot{margin:0 0 5px}
+.schedule td .slot:last-child{margin-bottom:0}
+.schedule td a{font-weight:700}
+.schedule td .presenter{white-space:normal}
+.schedule .none{color:var(--muted)}
+.room-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}
+.room-card{min-width:0;border:1px solid var(--line);border-radius:8px;padding:13px;background:#fafbfc}
+.room-card h3{font-size:16px;margin:0 0 8px}
+.room-card p{margin:4px 0;font-size:13px;overflow-wrap:anywhere}
+.room-card code{font-family:inherit;font-weight:700}
+.room-link{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:7px 13px;background:var(--link);color:white;font-size:14px;font-weight:700;text-decoration:none;border-radius:5px;margin-bottom:8px}
+.room-link:hover{background:#0d4488}
+.room-wait{background:#e7eaee;color:#5b616a}
+.search-panel{position:relative;padding:20px 22px;margin-bottom:18px}
+.search-row{display:flex;gap:9px;align-items:stretch;flex-wrap:wrap}
+.search-row input{flex:1;min-width:160px;background:white;border:1px solid #aaa;border-radius:6px;padding:11px 12px}
+.clear{border:1px solid #b3b9c1;background:white;color:var(--ink);padding:8px 12px;border-radius:6px;cursor:pointer}
+.clear:hover{background:#eef1f4}
+.results{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin:10px 0 0}
+.results p{margin:0}
+.group{margin:0 0 30px}
+.group-heading{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;border-bottom:3px solid var(--line);padding:5px 0 12px;margin:0 0 12px}
+.group-heading h2{margin:0}
+.group-heading p{margin:0;font-size:14px;color:var(--muted)}
+.group-heading .back{font-size:13px}
+.entries{display:grid;gap:12px}
+.entry{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:22px;align-items:start;background:white;border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.entry:target,.room-card:target{outline:3px solid #d2413e;outline-offset:3px}
+.entry .details{min-width:0}
+.entry h3{font-size:clamp(17px,2vw,20px);margin:0 0 9px;overflow-wrap:anywhere;font-weight:700}
+.entry p{margin:0 0 8px;font-size:14px;overflow-wrap:anywhere}
+.entry .who{color:var(--muted)}
+.video{aspect-ratio:16/9;background:#181a1e;border-radius:6px;overflow:hidden;position:relative;display:grid;place-items:center;color:#fff;text-align:center}
+.video iframe{display:block;width:100%;height:100%;border:0}
+.thumb{display:block;width:100%;height:100%;border:0;padding:0;position:relative;background:#25282d;cursor:pointer;color:white}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;display:grid;place-items:center;margin:auto;width:60px;height:42px;background:#f03;border-radius:11px;box-shadow:0 2px 9px #0006;font-size:22px;line-height:1}
+.thumb:hover .play{background:#d00025}
+.video .pending{font-size:15px;font-weight:700;color:#e4e4e4}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.yt{font-weight:700;font-size:14px}
+.stop{border:1px solid #b3b9c1;border-radius:5px;background:white;color:var(--ink);font-size:13px;padding:5px 8px;cursor:pointer}
+.session{font-size:13px!important;background:#f2f5f9;padding:8px 10px;border-radius:5px;display:inline-block;margin:0!important}
+.nothing{padding:24px;background:white;border:1px solid var(--line);border-radius:8px}
+footer{border-top:1px solid var(--line);text-align:center;margin-top:30px;padding:20px 0 28px;color:var(--muted);font-size:13px}
+footer a{display:inline-block}
+@media(max-width:750px){
+ main{padding:0 16px 24px}
+ .local-links{padding:5px 12px;gap:2px}
+ .local-links a{padding:7px 10px;font-size:13px;min-height:37px}
+ .hero{padding-top:20px}.event-time{font-size:13px}
+ .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .category-grid a{padding:11px 12px}.cat-name{font-size:15px}.cat-theme{font-size:12px}
+ .panel{padding:15px}
+ .room-grid{grid-template-columns:1fr;gap:8px}
+ .entry{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px}
+ .purpose-links{gap:8px;margin-bottom:14px}
+ .purpose-links a{font-size:13px;padding:9px 8px}
+ .guide{font-size:14px;padding:12px 14px;margin-bottom:18px}
+ .guide h2{font-size:16px}
 }
 </style>
 </head>
 <body data-page="ondemand" data-root="../">
-<header id="topbar" class="topbar"></header>
-<aside>
-  <button class="menu" aria-expanded="false" onclick="const n=document.querySelector('#nav');this.setAttribute('aria-expanded',n.classList.toggle('open'))">☰ メニュー</button>
-  <p class="local-label">オンデマンド発表</p>
-  <nav id="nav" aria-label="オンデマンド発表内の移動"></nav>
-</aside>
-<main id="main"></main>
+<header id="topbar" class="topbar">
+  <div class="topbar-in"><a class="site" href="../">情報科実践事例報告会2026</a><nav class="global-nav" aria-label="報告会の共通ナビゲーション"><a href="../">全体のご案内</a><a href="../ondemand/" aria-current="page">オンデマンド発表</a><a href="../poster/">ポスター発表</a></nav></div>
+</header>
+<nav class="local-nav" aria-label="オンデマンド発表内の移動">
+  <div class="local-links">
+    <a href="#home">先頭</a><a href="#videos">発表一覧</a><a href="#roundtable">座談会</a>
+    <a href="#A"><span class="blue" aria-hidden="true">●</span>発表A</a>
+    <a href="#B"><span class="green" aria-hidden="true">▲</span>発表B</a>
+    <a href="#C"><span class="yellow" aria-hidden="true">■</span>発表C</a>
+    <a href="#D"><span class="red" aria-hidden="true">★</span>発表D</a>
+  </div>
+</nav>
+<main>
+  <header class="hero" id="home">
+    <h1>オンデマンド発表</h1>
+    <p class="event-time">動画視聴 9:15～11:30　｜　座談会 10:10～11:30</p>
+  </header>
+  <nav class="purpose-links" aria-label="視聴・座談会への移動">
+    <a class="primary" href="#videos">発表動画を探す ↓</a>
+    <a href="#roundtable">座談会タイムテーブル ↓</a>
+  </nav>
+  <aside class="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">視聴・参加のお願い</h2>
+    <p>発表者へのコメントは、<strong>YouTubeのコメント欄</strong>にお願いします。あわせて、<strong>高評価</strong>にもご協力ください。</p>
+    <p><strong>10:10からは、オンデマンド発表と並行して発表者との座談会を開催します。</strong> 質問や感想は、ぜひ座談会で発表者に直接お伝えください。</p>
+  </aside>
+  <section class="panel search-panel" id="videos" aria-labelledby="video-title">
+    <div class="section-head"><h2 id="video-title">発表動画一覧</h2><a class="muted" href="#roundtable">座談会タイムテーブル ↓</a></div>
+    <nav class="category-grid" id="category-links" aria-label="発表カテゴリー"></nav>
+    <label class="muted" for="query">発表番号・タイトル・学校名・発表者</label>
+    <div class="search-row"><input id="query" type="search" placeholder="全カテゴリーから検索" autocomplete="off"><button class="clear" id="clear-query" type="button">クリア</button></div>
+    <div class="results"><p class="muted" id="result-count" role="status" aria-live="polite"></p></div>
+  </section>
+  <div id="talks"></div>
+  <p id="no-results" class="nothing" hidden>該当する発表はありません。別のキーワードで検索してください。</p>
+  <noscript><p class="nothing">発表一覧の表示にはJavaScriptが必要です。</p></noscript>
+  <section class="panel" id="roundtable" aria-labelledby="schedule-title">
+    <div class="section-head"><h2 id="schedule-title">座談会タイムテーブル</h2><a class="muted" href="#videos">発表動画一覧 ↑</a></div>
+    <p style="margin:0 0 6px;font-weight:700">10:10～11:30</p>
+    <p class="muted" style="margin:0 0 4px">発表番号をクリックすると、対応する発表動画へ移動できます。</p>
+    <div class="table-scroll" role="region" aria-label="座談会タイムテーブル（横スクロール可能）" tabindex="0" id="schedule"></div>
+    <div class="room-grid" id="zoom-rooms" aria-label="Zoom会議室"></div>
+  </section>
+  <footer>
+    <p>本イベント終了後は、全動画のURLを情報部会の公式ホームページに掲載します。</p>
+    <p><a href="#home">ページの先頭へ ↑</a></p>
+    <nav class="global-nav global-nav-footer" aria-label="報告会の共通ナビゲーション（フッター）" data-global-nav><a href="../">全体のご案内</a><a href="../ondemand/" aria-current="page">オンデマンド発表</a><a href="../poster/">ポスター発表</a></nav>
+  </footer>
+</main>
 <script src="../assets/site.js?v=20261219-room2"></script>
 <script>
-/* ===================== 編集欄 ===================== */
-const year = '2026';
-// ページ（C・Dは既存の #C にまとめて表示）
-const pages = { home:'オンデマンド発表 視聴・参加案内', A:'オンデマンド発表A', B:'オンデマンド発表B', C:'オンデマンド発表C・D' };
-// 発表テーマ（番号の先頭の英字ごと）
+/* ===================== 編集欄 =====================
+ * 発表データ・座談会日時の定義。会議室のURL、ID、パスコードは従来どおり assets/site.js を更新。
+ */
 const themes = {
   A:'情報科全般・授業作り・教育のICT化',
   B:'問題解決・情報デザイン・コンテンツ',
@@ -79,19 +181,17 @@ const themes = {
   D:'ネットワーク・データの活用'
 };
 const marks = { A:['●','blue'], B:['▲','green'], C:['■','yellow'], D:['★','red'] };
-// 各ページに載せるカテゴリ
-const pageCats = { A:['A'], B:['B'], C:['C','D'] };
-// 座談会
-const zadankai = {
-  when: '2026年12月25日（金曜日）10時10分から11時30分',
-  rooms: [ ['第1会議室',['A']], ['第2会議室',['A','D']], ['第3会議室',['B','C']] ]
-};
-// 座談会のZoom会議室の情報（リンク・ID・パスコード）は ../assets/site.js から読み込みます（トップページと共通）
-// サイト全体へのリンクは assets/site.js で共通管理します。
+// 座談会：時間ごとに第1～第3会議室の発表番号を指定。同じ発表者の複数発表は一つの配列にまとめる。
+const roundtable = [
+  { time:'10:10～10:30', rooms:[ [['A-04','A-08'],['A-09']], [['A-07'],['A-11']], [['B-03'],['B-04']] ] },
+  { time:'10:40～11:00', rooms:[ [['A-05'],['A-10']], [['A-12'],['D-01']], [['B-05'],['B-06']] ] },
+  { time:'11:10～11:30', rooms:[ [['A-06'],['A-15']], [], [['C-01'],['C-03']] ] }
+];
+const roomThemes = ['情報科全般','情報科全般・ネットワーク','問題解決・プログラム'];
 
 /* 発表一覧
    youtube：動画ID または URL（空欄なら「動画準備中」と表示）
-   thumb  ：サムネイル画像のURL（空欄ならYouTubeのサムネイルを自動表示） */
+   thumb：サムネイル画像URL（空欄ならYouTubeの標準サムネイルを自動表示） */
 const talks = [
 {no:"A-01", title:"高校「情報Ⅰ」における生成AIの適切な利活用に向けた授業実践 ―利用環境と入力情報の判断に着目して―", school:"日本大学櫻丘高等学校", name:"田中　忠司", youtube:"WWjZvIRMZ68", thumb:''},
 {no:"A-02", title:"授業振り返りチャットの開発と活用", school:"福井県立美方高等学校", name:"木村　文彦", youtube:"lDAppC79ztI", thumb:''},
@@ -126,108 +226,167 @@ const talks = [
 ];
 /* ================== 編集欄ここまで ================== */
 
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function videoId(s){
-  s = String(s ?? '').trim();
-  if (/^[\w-]{11}$/.test(s)) return s;
-  try {
-    const u = new URL(s);
-    let v = u.hostname.endsWith('youtu.be') ? u.pathname.slice(1) : (u.searchParams.get('v') || u.pathname.split('/').filter(Boolean).pop());
-    v = (v || '').slice(0, 11);
-    return /^[\w-]{11}$/.test(v) ? v : '';
-  } catch { return ''; }
-}
+const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const categories = Object.keys(themes);
 const catOf = t => t.no.charAt(0);
-const mark = k => marks[k] ? `<span class="${marks[k][1]}">${marks[k][0]}</span>` : '';
-
-function links(page){
-  return Object.entries(pages).map(([k,v]) => `<a href="#${k}" data-page="${k}"${k===page?' class="active" aria-current="page"':''}>${esc(v)}</a>`).join('');
+const byNo = new Map(talks.map(t=>[t.no,t]));
+const slots = new Map();
+roundtable.forEach(row=>row.rooms.forEach((groups,index)=>groups.forEach(group=>group.forEach(no=>slots.set(no,{time:row.time,room:index+1})))));
+const mark = k => marks[k] ? `<span class="mark ${marks[k][1]}" aria-hidden="true">${marks[k][0]}</span>` : '';
+function videoId(s){
+  s=String(s??'').trim();
+  if (/^[\w-]{11}$/.test(s)) return s;
+  try{
+    const u=new URL(s);
+    if (!['youtu.be','youtube.com','www.youtube.com','m.youtube.com','www.youtube-nocookie.com','youtube-nocookie.com'].includes(u.hostname)) return '';
+    const v=u.hostname==='youtu.be'?u.pathname.split('/').filter(Boolean)[0]:(u.searchParams.get('v')||u.pathname.split('/').filter(Boolean).pop());
+    return /^[\w-]{11}$/.test(v||'')?v:'';
+  }catch{return ''}
 }
-
-function notice(page){
-  return `<section class="notice">
-    <p>情報科教員が日頃の授業の実践事例を10分程度のYouTube動画で発表します。</p>
-    <p><b>【視聴方法】</b><br>
-      　オンデマンド発表A、B、C・Dから興味のある動画を視聴してください。視聴される方は、発表者に対する感謝、リスペクトの気持ちで「高く評価」ボタン、コメント記入、チャンネル登録のご協力をお願いします。発表者に質問したいことや、感想は、10時10分から開始する「オンデマンド発表者との座談会」でZoomの会議室内でお伝えください。<br>
-      　なお、本イベント終了後は、全動画のURLを情報部会の公式ホームページに掲載しますので、ゆっくり視聴してください。</p>
-    <p class="legend">【発表テーマの分類】<br>座談会に向けて、発表テーマを次のカテゴリに分類しました。<br>
-      ${Object.keys(themes).map(k => `${mark(k)}印：${esc(themes[k])}`).join('<br>')}</p>
-    <p><b>【オンデマンド発表者との座談会】<br>${esc(zadankai.when)}</b>　<small>${page === 'home' ? '※タイムテーブルとZoomの情報は下にあります' : '※タイムテーブルとZoomの情報は<a href="#home">オンデマンド発表 視聴・参加案内</a>をご覧ください'}</small><br>
-      Zoomでカテゴリごとの会議室を作ります。<br>オンデマンド発表者との交流をお楽しみください。<br>
-      ${zadankai.rooms.map(([r, ks]) => `${esc(r)} ${ks.map(k => mark(k) + esc(themes[k])).join('　')}`).join('<br>')}</p>
-  </section>`;
+function categoryLinks(){
+  return categories.map(k=>`<a href="#${k}"><span class="cat-name">${mark(k)}発表${k}</span><span class="cat-theme">${esc(themes[k])}</span><span class="cat-count">${talks.filter(t=>catOf(t)===k).length}件の発表へ ↓</span></a>`).join('');
 }
-
-function roundtable(){
-  const rooms = (typeof SITE !== 'undefined' && SITE.rooms) ? [1,2,3].map(n => SITE.rooms[n]).filter(Boolean) : [];
-  return `<section class="notice">
-    <p class="legend">【オンデマンド発表者との座談会 タイムテーブル】</p>
-    <p><a href="../assets/img/roundtable.jpg" target="_blank" rel="noopener"><img src="../assets/img/roundtable.jpg" width="960" height="540" style="max-width:100%;height:auto;border:1px solid #ddd" alt="座談会タイムテーブル。第1会議室（情報科全般）：10:10〜10:30 A-04・08谷川佳隆、A-09林正隆／10:40〜11:00 A-05滝藤慎介、A-10大澤凌／11:10〜11:30 A-06畑中駿佑、A-15浅井雄大。第2会議室（情報科全般・ネットワーク）：10:10〜10:30 A-07飯田健太郎、A-11小山田進／10:40〜11:00 A-12武善紀之、D-01鎌田高徳／11:10〜11:30 発表なし。第3会議室（問題解決・プログラム）：10:10〜10:30 B-03杉山大海、B-04井上恵太／10:40〜11:00 B-05堺和貴子、B-06窪北耕治／11:10〜11:30 C-01小原格、C-03長谷川友彦"></a><br>
-      <small>※画像をクリックすると拡大して表示します</small></p>
-    <p class="legend">【各会議室のリンク・ミーティングIDとパスコード】</p>
-    <p>${rooms.length ? '' : '<a href="../#roundtable">全体のご案内（座談会）</a>をご覧ください。'}${rooms.map(r => `${esc(r.name)}：<a href="${esc(r.url)}"${r.url !== '#' ? ' target="_blank" rel="noopener"' : ''}>リンク</a>　ミーティングID：${esc(r.id)}　パスコード：${esc(r.pass)}`).join('<br>')}</p>
-  </section>`;
+function scheduleGroup(group){
+  const presenters=group.map(no=>byNo.get(no)).filter(Boolean);
+  const name=presenters[0]?.name||'';
+  const links=group.map(no=>{
+    const t=byNo.get(no);
+    return t?`<a href="#${esc(no)}" aria-label="${esc(no+' '+t.title+' '+t.name+' の発表へ')}">${esc(no)}</a>`:`<span>${esc(no)}</span>`;
+  }).join('・');
+  return `<p class="slot">${links} <span class="presenter">${esc(name)}</span></p>`;
 }
-
-// サムネイル：高画質(maxres)を試し、無ければ標準(hq)に切り替え
-function thumbFix(img){
-  if (img.dataset.fallback && (img.naturalWidth <= 120)) { img.src = img.dataset.fallback; img.dataset.fallback = ''; }
+function scheduleTable(){
+  return `<table class="schedule"><thead><tr><th scope="col">時間</th>${roomThemes.map((theme,i)=>`<th scope="col">第${i+1}会議室<span class="room-theme">${esc(theme)}</span></th>`).join('')}</tr></thead><tbody>${roundtable.map(row=>`<tr><th scope="row">${esc(row.time)}</th>${row.rooms.map(g=>`<td>${g.length?g.map(scheduleGroup).join(''):'<span class="none">—</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+function usable(v){return v && !/^[XxＸｘ\s]+$/.test(v)?v:'準備中'}
+function roomCards(){
+  if(typeof SITE==='undefined'||!SITE.rooms) return '<p><a href="../#roundtable">全体のご案内（座談会）</a>でZoom情報をご確認ください。</p>';
+  return [1,2,3].map(n=>{
+    const r=SITE.rooms[n]||{};
+    const ready=typeof r.url==='string' && /^https?:\/\//i.test(r.url);
+    return `<div class="room-card" id="room-${n}"><h3>${esc(r.name||('第'+n+'会議室'))}</h3>${ready?`<a class="room-link" href="${esc(r.url)}" target="_blank" rel="noopener">Zoomに参加 ↗</a>`:'<span class="room-link room-wait">参加リンク準備中</span>'}<p>ミーティングID：<code>${esc(usable(r.id))}</code></p><p>パスコード：<code>${esc(usable(r.pass))}</code></p></div>`;
+  }).join('');
 }
 function videoBox(t){
-  const id = videoId(t.youtube);
-  if (!id) return '<div class="play soon" aria-hidden="true">▶</div><span>動画準備中</span>';
-  const hq = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-  const src = t.thumb || `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
-  return `<button class="thumb" data-id="${id}" data-title="${esc(t.title)}" aria-label="動画を再生：${esc(t.title)}">
-    <img loading="lazy" src="${esc(src)}" data-fallback="${hq}" alt="" onload="thumbFix(this)" onerror="this.onerror=null;this.src=this.dataset.fallback">
-    <span class="play" aria-hidden="true">▶</span></button>`;
+  const id=videoId(t.youtube);
+  if(!id)return '<span class="pending">動画準備中</span>';
+  const hq=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  const src=t.thumb||hq;
+  return `<button class="thumb" type="button" data-id="${esc(id)}" data-title="${esc(t.no+' '+t.title)}" aria-label="${esc(t.no+' '+t.title+' を再生')}"><img src="${esc(src)}" loading="lazy" decoding="async" width="480" height="270" alt="" data-fallback="${esc(src===hq?'':hq)}"><span class="play" aria-hidden="true">▶</span></button>`;
+}
+function talkEntry(t){
+  const id=videoId(t.youtube);
+  const session=slots.get(t.no);
+  return `<article class="entry" id="${esc(t.no)}" tabindex="-1"><div class="video">${videoBox(t)}</div><div class="details"><h3>${mark(catOf(t))}${esc(t.no)}　${esc(t.title)}</h3><p class="who">${esc(t.school)}　${esc(t.name)}</p>${session?`<p class="session"><strong>座談会 ${esc(session.time)}</strong>　<a href="#room-${session.room}">第${session.room}会議室</a></p>`:''}${id?`<div class="actions"><a class="yt" href="https://www.youtube.com/watch?v=${esc(id)}" target="_blank" rel="noopener">YouTubeで開く ↗</a><button class="stop" type="button" hidden>再生を終了</button></div>`:''}</div></article>`;
+}
+function allTalks(){
+  return categories.map(k=>{
+    const list=talks.filter(t=>catOf(t)===k);
+    return `<section class="group" id="${k}" aria-labelledby="heading-${k}"><div class="group-heading"><div><h2 id="heading-${k}">${mark(k)}オンデマンド発表${k}</h2><p>${esc(themes[k])}　<span class="group-count">${list.length}件</span></p></div><a class="back" href="#videos">発表検索 ↑</a></div><div class="entries">${list.map(talkEntry).join('')}</div></section>`;
+  }).join('');
+}
+const q=document.getElementById('query');
+document.getElementById('category-links').innerHTML=categoryLinks();
+document.getElementById('schedule').innerHTML=scheduleTable();
+document.getElementById('zoom-rooms').innerHTML=roomCards();
+document.getElementById('talks').innerHTML=allTalks();
+
+// サムネイル画像の読み込みエラー時も、再生ボタンとYouTube直接リンクは利用可能。
+document.querySelectorAll('.thumb img').forEach(img=>img.addEventListener('error',()=>{
+  if(img.dataset.fallback){const fallback=img.dataset.fallback;img.dataset.fallback='';img.src=fallback;}
+  else img.hidden=true;
+}));
+
+// プレイヤーを最大1つに制限。再生中のカードのボタンは再利用する。
+let activePlayer=null;
+function closePlayer(restoreFocus=false){
+  if(!activePlayer)return;
+  const {frame,thumb,stop}=activePlayer;
+  frame.replaceWith(thumb);
+  stop.hidden=true;
+  activePlayer=null;
+  if(restoreFocus)thumb.focus();
+}
+function openPlayer(button){
+  closePlayer();
+  const frame=document.createElement('iframe');
+  frame.src=`https://www.youtube-nocookie.com/embed/${button.dataset.id}?autoplay=1`;
+  frame.title=button.dataset.title;
+  frame.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';
+  frame.allowFullscreen=true;
+  frame.referrerPolicy='strict-origin-when-cross-origin';
+  const stop=button.closest('article').querySelector('.stop');
+  button.replaceWith(frame);
+  stop.hidden=false;
+  activePlayer={frame,thumb:button,stop};
 }
 
-function renderTalks(page, q=''){
-  const ql = q.toLowerCase();
-  const cats = pageCats[page] || [page];
-  const list = talks.filter(t => cats.includes(catOf(t)) && [t.no, t.title, t.school, t.name].join(' ').toLowerCase().includes(ql));
-  document.querySelector('#talks').innerHTML = list.length ? list.map(t => {
-    const id = videoId(t.youtube);
-    return `<article class="entry" id="${esc(t.no)}"><div class="video">${videoBox(t)}</div>
-      <div><h3>${mark(catOf(t))}${esc(t.no)}　${esc(t.title)}</h3><p>${esc(t.school)}　${esc(t.name)}</p>
-      ${id ? `<p><a class="yt" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">YouTubeで開く</a></p>` : ''}</div></article>`;
-  }).join('') : '<p class="empty muted">該当する発表はありません。</p>';
+function normalize(s){return String(s??'').normalize('NFKC').toLowerCase().replace(/\s+/g,' ')}
+function filterTalks(){
+  const words=normalize(q.value).trim().split(' ').filter(Boolean);
+  let count=0;
+  categories.forEach(k=>{
+    const group=document.getElementById(k);
+    let visible=0;
+    talks.filter(t=>catOf(t)===k).forEach(t=>{
+      const text=normalize([t.no,t.title,t.school,t.name,t.name.replace(/\s/g,''),themes[k]].join(' '));
+      const show=words.every(word=>text.includes(word));
+      const article=document.getElementById(t.no);
+      if(!show && activePlayer && article.contains(activePlayer.frame))closePlayer();
+      article.hidden=!show;
+      if(show)visible++;
+    });
+    group.hidden=visible===0;
+    group.querySelector('.group-count').textContent=visible+'件';
+    count+=visible;
+  });
+  document.getElementById('result-count').textContent=count+'件 / 全'+talks.length+'件';
+  document.getElementById('no-results').hidden=count!==0;
 }
+q.addEventListener('input',filterTalks);
+document.getElementById('clear-query').addEventListener('click',()=>{q.value='';filterTalks();q.focus()});
+filterTalks();
 
-document.addEventListener('click', e => {
-  const b = e.target.closest('.thumb');
-  if (!b) return;
-  const f = document.createElement('iframe');
-  f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1`;
-  f.title = b.dataset.title;
-  f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-  f.allowFullscreen = true;
-  b.replaceWith(f);
-});
-
-function render(){
-  let page = location.hash.slice(1);
-  if (!Object.hasOwn(pages, page)) page = 'home';
-  document.querySelector('#nav').innerHTML = links(page);
-  const cats = pageCats[page] || [];
-  const sub = cats.map(k => mark(k) + esc(themes[k])).join('　');
-  const title = pages[page];
-  document.title = `${title}｜情報科実践事例報告会2026`;
-  document.querySelector('#main').innerHTML = `<header><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</header>${
-    page === 'home'
-      ? `${notice(page)}${roundtable()}<section class="home-links">${Object.keys(pageCats).map(p => `<p><a href="#${p}">${esc(pages[p])}</a>：${pageCats[p].map(k => mark(k) + esc(themes[k])).join('　')}（${talks.filter(t => pageCats[p].includes(catOf(t))).length}件）</p>`).join('')}</section>`
-      : `${notice(page)}<div class="search"><input type="search" aria-label="発表検索" placeholder="発表タイトル・学校名・発表者で検索"></div><section id="talks"></section>`
-  }<footer><nav class="local-footer" aria-label="オンデマンド発表内の移動（フッター）">${links(page)}</nav><nav class="global-nav global-nav-footer" aria-label="報告会の共通ナビゲーション（フッター）" data-global-nav></nav></footer>`;
-  window.renderSiteNavigation?.();
-  if (page !== 'home'){
-    renderTalks(page);
-    document.querySelector('.search input').addEventListener('input', e => renderTalks(page, e.target.value));
+function targetFor(hash){
+  try{return document.getElementById(decodeURIComponent(hash.slice(1)))}catch{return null}
+}
+function revealTarget(target){
+  if(target && target.closest('[hidden]')){q.value='';filterTalks();}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.thumb');
+  if(b){openPlayer(b);return;}
+  if(e.target.closest('.stop')){closePlayer(true);return;}
+  const a=e.target.closest('a[href^="#"]');
+  if(a){
+    const target=targetFor(a.hash);
+    revealTarget(target);
+    // 同じハッシュへの再クリックでも、検索中に隠れていた対象を表示して移動する。
+    if(target && a.hash===location.hash){e.preventDefault();target.scrollIntoView({block:'start'});}
   }
-  window.scrollTo(0, 0);
+});
+const localNav=document.querySelector('.local-nav');
+const syncLocalHeight=()=>document.documentElement.style.setProperty('--local-h',Math.ceil(localNav.getBoundingClientRect().height)+'px');
+syncLocalHeight();
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(syncLocalHeight).observe(localNav);
+else addEventListener('resize',syncLocalHeight);
+
+function syncHash(){
+  const target=targetFor(location.hash);
+  revealTarget(target);
+  // 初期アクセス・履歴移動・検索中の非表示解除のいずれも対象位置へ移動。
+  if(target) requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+  const id=target?.closest('.group')?.id||target?.id||'home';
+  const navId=id.startsWith('room-')?'roundtable':id;
+  document.querySelectorAll('.local-links a').forEach(a=>{
+    if(a.hash==='#'+navId)a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  });
 }
-window.addEventListener('hashchange', render);
-render();
+addEventListener('hashchange',()=>syncHash());
+// 動的生成なので、アクセス直後の #A、#D、#A-09 等にも明示的に対応する。
+requestAnimationFrame(()=>syncHash());
+window.renderSiteNavigation?.();
 </script>
 </body>
 </html>
