@@ -63,11 +63,12 @@ footer a{color:#222;font-weight:bold;font-size:14px}
   <nav id="nav"></nav>
 </aside>
 <main id="main"></main>
+<script src="../assets/site.js"></script>
 <script>
 /* ===================== 編集欄 ===================== */
 const year = '2026';
 // ページ（DはC会場にまとめて表示）
-const pages = { home:'ホーム', A:'オンデマンドA', B:'オンデマンドB', C:'オンデマンドC' };
+const pages = { home:'オンデマンドトップ', A:'オンデマンドA', B:'オンデマンドB', C:'オンデマンドC' };
 // 発表テーマ（番号の先頭の英字ごと）
 const themes = {
   A:'情報科全般・授業作り・教育のICT化',
@@ -83,6 +84,7 @@ const zadankai = {
   when: '2026年12月25日（金曜日）10時10分から11時30分',
   rooms: [ ['会議室1',['A']], ['会議室2',['A','D']], ['会議室3',['B','C']] ]
 };
+// 座談会のZoom会議室の情報（リンク・ID・パスコード）は ../assets/site.js から読み込みます（トップページと共通）
 // 外部リンク（サイト全体の構成に合わせています）
 const extLinks = [ ['全体トップへ','../'], ['ポスター発表','../poster/'] ];
 
@@ -138,19 +140,30 @@ const catOf = t => t.no.charAt(0);
 const mark = k => marks[k] ? `<span class="${marks[k][1]}">${marks[k][0]}</span>` : '';
 
 function links(footer=false){
-  const own = Object.entries(pages).map(([k,v]) => `<a href="#${k}" data-page="${k}">${footer && k==='home' ? '案内ページ' : v}</a>`).join('');
+  const own = Object.entries(pages).map(([k,v]) => `<a href="#${k}" data-page="${k}">${v}</a>`).join('');
   const ext = extLinks.map(([v,h]) => `<a class="ext" href="${h}">${v}</a>`).join('');
   return footer ? own + ext : own + '<hr>' + ext;
 }
 
-function notice(){
+function notice(page){
   return `<section class="notice">
     <p>なお、本イベント終了後は、全動画のURLを情報部会の公式ホームページに掲載しますので、ゆっくり視聴してください。</p>
     <p class="legend">【発表テーマの分類】<br>交流タイムに向けて、発表テーマを次のカテゴリに分類しました。<br>
       ${Object.keys(themes).map(k => `${mark(k)}印：${esc(themes[k])}`).join('<br>')}</p>
-    <p><b>【発表者との座談会】<br>${esc(zadankai.when)}</b>　<small>※タイムテーブルは<a href="../#roundtable">案内ページ</a>をご覧ください</small><br>
+    <p><b>【発表者との座談会】<br>${esc(zadankai.when)}</b>　<small>${page === 'home' ? '※タイムテーブルとZoomの情報は下にあります' : '※タイムテーブルとZoomの情報は<a href="#home">オンデマンドトップ</a>をご覧ください'}</small><br>
       Zoomでカテゴリごとの会議室を作ります。<br>オンデマンド発表者との交流をお楽しみください。<br>
       ${zadankai.rooms.map(([r, ks]) => `${esc(r)} ${ks.map(k => mark(k) + esc(themes[k])).join('　')}`).join('<br>')}</p>
+  </section>`;
+}
+
+function roundtable(){
+  const rooms = (typeof SITE !== 'undefined' && SITE.rooms) ? [1,2,3].map(n => SITE.rooms[n]).filter(Boolean) : [];
+  return `<section class="notice">
+    <p class="legend">【座談会タイムテーブル】</p>
+    <p><a href="../assets/img/roundtable.jpg" target="_blank" rel="noopener"><img src="../assets/img/roundtable.jpg" width="960" height="540" style="max-width:100%;height:auto;border:1px solid #ddd" alt="座談会タイムテーブル。会議室1（情報科全般）：10:10 A-04・08谷川佳隆、A-09林正隆／10:40 A-05滝藤慎介、A-10大澤凌／11:10 A-06畑中駿佑、A-15浅井雄大。会議室2（情報科全般・ネットワーク）：10:10 A-07飯田健太郎、A-11小山田進／10:40 A-12武善紀之、D-01鎌田高徳。会議室3（問題解決・プログラム）：10:10 B-03杉山大海、B-05堺和貴子／10:40 B-04井上恵太、B-06窪北耕治／11:10 C-01小原格、C-03長谷川友彦"></a><br>
+      <small>※画像をクリックすると拡大して表示します</small></p>
+    <p class="legend">【各会議室のリンク・ミーティングIDとパスコード】</p>
+    <p>${rooms.length ? '' : '<a href="../#roundtable">全体トップの案内</a>をご覧ください。'}${rooms.map(r => `${esc(r.name)}：<a href="${esc(r.url)}"${r.url !== '#' ? ' target="_blank" rel="noopener"' : ''}>リンク</a>　ミーティングID：${esc(r.id)}　パスコード：${esc(r.pass)}`).join('<br>')}</p>
   </section>`;
 }
 
@@ -201,8 +214,8 @@ function render(){
   const title = page === 'home' ? 'オンデマンド発表' : `午前の部　オンデマンド発表 ${page}会場`;
   document.querySelector('#main').innerHTML = `<header><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</header>${
     page === 'home'
-      ? `${notice()}<section class="home-links">${Object.keys(pageCats).map(p => `<p><a href="#${p}">${esc(pages[p])}</a>：${pageCats[p].map(k => mark(k) + esc(themes[k])).join('　')}（${talks.filter(t => pageCats[p].includes(catOf(t))).length}件）</p>`).join('')}</section>`
-      : `${notice()}<div class="search"><input type="search" aria-label="発表検索" placeholder="発表タイトル・学校名・発表者で検索"></div><section id="talks"></section>`
+      ? `${notice(page)}${roundtable()}<section class="home-links">${Object.keys(pageCats).map(p => `<p><a href="#${p}">${esc(pages[p])}</a>：${pageCats[p].map(k => mark(k) + esc(themes[k])).join('　')}（${talks.filter(t => pageCats[p].includes(catOf(t))).length}件）</p>`).join('')}</section>`
+      : `${notice(page)}<div class="search"><input type="search" aria-label="発表検索" placeholder="発表タイトル・学校名・発表者で検索"></div><section id="talks"></section>`
   }<footer>${links(true)}</footer>`;
   if (page !== 'home'){
     renderTalks(page);
