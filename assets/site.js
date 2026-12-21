@@ -7,9 +7,9 @@ const SITE = {
   padlet: 'https://padlet.com/momoppu/2026-s023wafrajvmlw3zymw7',
   survey: 'https://forms.gle/toqpQNFZkEMZTE9c8',                       // アンケートのURL
   rooms: {                           // Zoom会議室（url の '#' を実際のURLに）
-    1: { name:'第1会議室', id:'872 8801 0900', pass:'355337',   url:'#' },
-    2: { name:'第2会議室', id:'XXX XXXX XXXX', pass:'XXXXXX',   url:'#' },
-    3: { name:'第3会議室', id:'XXX XXXX XXXX', pass:'XXXXXX',   url:'#' },
+    1: { name:'第1会議室', id:'872 8801 0900', pass:'355337',   url:'https://us06web.zoom.us/j/87288010900?pwd=T0eS0dPpN8wZELR3zkWYHryyMUQini.1' },
+    2: { name:'第2会議室', id:'810 5330 4768', pass:'609355',   url:'https://us05web.zoom.us/j/81053304768?pwd=TYYSYIp0X5i4xJwEmU6axsKEndFKUe.1' },
+    3: { name:'第3会議室', id:'829 5289 1116', pass:'028146',   url:'https://us05web.zoom.us/j/82952891116?pwd=IlphnY6I2V6EKaUEb9DCrXkKtJ483k.1' },
     4: { name:'第4会議室', id:'XXX XXXX XXXX',  pass:'XXXXXX', url:'#' }
   }
 };
